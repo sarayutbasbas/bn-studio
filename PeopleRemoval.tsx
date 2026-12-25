@@ -1,3 +1,4 @@
+import { fetchEdit } from "./AccessCode";
 import {compactPhoto} from "./EditStorage";
 import { drawGlass, glassSize, glassPixels } from "./BrushGlass";
 import { ResetButton } from "./ResetButton";
@@ -495,7 +496,7 @@ function Editor({ source, saved, close, commit, objects, base }) {
             ? "Use an alternate natural continuation of the nearby textures."
             : "Match adjacent contours and textures."),
       );
-      const response = await fetch(providers.OpenAI.endpoint, {
+      const response = await fetchEdit(providers.OpenAI.endpoint, {
         method: "POST",
         body,
         headers: appHeaders,

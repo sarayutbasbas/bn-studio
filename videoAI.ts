@@ -1,3 +1,4 @@
+import { fetchEdit } from "./AccessCode";
 import { videoSurface } from "./videoSurface";
 import { recipe, type Tone } from "./cinematicTones";
 import { appHeaders, providers } from "./AccessCode";
@@ -193,7 +194,7 @@ export async function cinematic(
     body.append("reference",file,"ref.jpg");
   }
   async function request() {
-    const res = await fetch(providers.OpenAI.endpoint, {
+    const res = await fetchEdit(providers.OpenAI.endpoint, {
       method: "POST",
       headers: appHeaders,
       body,

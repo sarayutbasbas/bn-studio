@@ -1,3 +1,4 @@
+import { fetchEdit } from "./AccessCode";
 import {compactPhoto} from "./EditStorage";
 import { appHeaders, providers } from "./AccessCode";
 import React, { useEffect, useRef, useState } from "react";
@@ -45,7 +46,7 @@ export function QuickFlash({ confirmRetry, prepare, save, close, dialog, minimiz
         if (!navigator.onLine) throw Error("ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อใช้แฟลช AI");
         setStatus("กำลังเตรียมภาพ");
         const checkService = async () => {
-          const res = await fetch(endpoint, {
+          const res = await fetchEdit(endpoint, {
             signal,
             headers: appHeaders,
             cache: "no-store",
@@ -66,7 +67,7 @@ export function QuickFlash({ confirmRetry, prepare, save, close, dialog, minimiz
         setPercent(10);
         setStatus("กำลังเติมแสงแฟลชด้วย " + provider + "…");
         upload=performance.now();
-        const response = await fetch(endpoint, {
+        const response = await fetchEdit(endpoint, {
           method: "POST",
           signal,
           body,

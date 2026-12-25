@@ -1,4 +1,4 @@
-import {readFile,writeFile,rename} from "node:fs/promises";
+import {readFile,save} from "./ai-storage.mjs";
 const usageFile=()=>"/usage/studio.json";
 export async function totals(provider="openai"){
   const path=usageFile(provider);
@@ -23,8 +23,7 @@ export async function record(flash,usage,provider="openai"){
     data.usd+=(text*5+image*8+out*30)/1e6;
     data.priced++;
   }
-  await writeFile(path+".tmp",JSON.stringify(data));
-  await rename(path+".tmp",path);
+  await save(path,JSON.stringify(data));
 }
 
 // Key-specific limits are separate from historical provider totals. Never
@@ -85,8 +84,7 @@ export async function keyQuota(provider,key,action="read",now=new Date()){
     state.monthly=action.monthly;
   }
   if(action!=="read"){
-    await writeFile(path+".tmp",JSON.stringify(state));
-    await rename(path+".tmp",path);
+    await save(path,JSON.stringify(state));
   }
   return {...state,id:digest.slice(0,8)};
 }

@@ -21,7 +21,7 @@ export function renderLink(
     const started = performance.now();
     const socket = new WebSocket(
       (location.protocol === "https:" ? "wss://" : "ws://") +
-        location.host +
+        (location.hostname === "bn-studio-three.vercel.app" ? "studio-bn-dev.basnana.com" : location.host) +
         "/api/render-link",
     );
     socket.binaryType = "blob";

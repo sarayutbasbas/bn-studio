@@ -1,3 +1,4 @@
+import { fetchEdit } from "./AccessCode";
 import { AIProgress, recordDuration } from "./AIProgress";
 import {appHeaders,providers} from "./AccessCode";
 import React, {useEffect, useRef, useState} from "react";
@@ -27,7 +28,7 @@ export function OnlineEdit({prepare,save,close,provider}){
     setError("");
     try{
       if(!navigator.onLine)throw Error("ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อใช้ AI ออนไลน์");
-      const response=await fetch(endpoint,{headers:appHeaders,cache:"no-store"});
+      const response=await fetchEdit(endpoint,{headers:appHeaders,cache:"no-store"});
       if(response.status===503)throw Error("กรุณาใส่คีย์ "+provider+" ในตั้งค่า AI ข้างปุ่มรีเฟรชที่หน้าแรก");
       if([400,403].includes(response.status))throw Error(await response.text());
       if(!response.ok||await response.text()!=="ready")throw Error("บริการ AI ยังไม่พร้อม");
@@ -45,7 +46,7 @@ export function OnlineEdit({prepare,save,close,provider}){
       const body=new FormData();
       body.set("image",photo,"photo.jpg");
       body.set("prompt",prompt.trim());
-      const response=await fetch(endpoint,{method:"POST",headers:appHeaders,body});
+      const response=await fetchEdit(endpoint,{method:"POST",headers:appHeaders,body});
       if(!response.ok)throw Error(response.headers.get("content-type")?.startsWith("text/plain")?await response.text():response.status===429?provider+" จำกัดการใช้งาน โปรดตรวจสอบโควตา":"การเชื่อมต่อขัดข้อง ("+response.status+") โปรดตรวจสอบก่อนส่งซ้ำ");
       const blob=await response.blob();
       const bitmap=await createImageBitmap(blob);

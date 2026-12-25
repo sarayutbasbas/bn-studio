@@ -1,6 +1,6 @@
 import {record,totals,keyQuota} from "./usage.mjs";
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import {readFile,save,rm} from "./ai-storage.mjs";
 import { timingSafeEqual } from "node:crypto";
 
 // Normalize pasted authorization lines without changing case-sensitive keys.
@@ -13,7 +13,7 @@ function pastedKey(value,provider){
   return text.replace(/^["'“‘]|["'”’]$/g,"").trim();
 }
 async function serverKey(provider,token){
-  const [key,code] = (await readFile("/settings/"+provider,"utf8").catch(()=>"")).trim().split("\n");
+  const [key,code] = (process.env.VERCEL==="1" ? process.env.STUDIO_OPENAI||"" : await readFile("/settings/"+provider,"utf8").catch(()=>"")).trim().split("\n");
   if(!key || !code || code.length<16)return null;
   const input=Buffer.from(token);
   return input.length===Buffer.byteLength(code)&&timingSafeEqual(input,Buffer.from(code))?key:"";
@@ -22,7 +22,7 @@ async function serverKey(provider,token){
 // A random HttpOnly browser cookie unlocks only this browser's encrypted key.
 // Neither the provider key nor the cookie is written to the usage counters.
 import {createHash,randomBytes,createCipheriv,createDecipheriv} from "node:crypto";
-import {writeFile,rename,rm} from "node:fs/promises";
+
 async function browserAccount(req,res,provider,configure,send){
   const name="studio_"+provider;
   const cookie=req.headers.cookie?.split(/; */).find(v=>v.startsWith(name+"="))?.slice(name.length+1);
@@ -59,8 +59,7 @@ async function browserAccount(req,res,provider,configure,send){
     const iv=randomBytes(12);
     const cipher=createCipheriv("aes-256-gcm",secret,iv);
     const data=Buffer.concat([cipher.update(JSON.stringify({key,id})),cipher.final()]);
-    await writeFile(path+".tmp",Buffer.concat([iv,cipher.getAuthTag(),data]),{mode:0o600});
-    await rename(path+".tmp",path);
+    await save(path,Buffer.concat([iv,cipher.getAuthTag(),data]));
   }
   setCookie(34560000);
   send(200,JSON.stringify({changed}));
@@ -68,7 +67,7 @@ async function browserAccount(req,res,provider,configure,send){
 
 let busy = false;
 const limit = 9 * 1024 * 1024;
-createServer(async (req,res)=>{
+export async function edit(req,res){
   const send=(status,message)=>{
     res.setHeader("Content-Length",Buffer.byteLength(message));
     res.writeHead(status,{"Content-Type":"text/plain;charset=utf-8","Cache-Control":"no-store"});
@@ -141,6 +140,32 @@ createServer(async (req,res)=>{
       size+=chunk.length;
       if(size>limit)return send(413,"ภาพใหญ่เกินไป");
       chunks.push(chunk);
+    }
+    const upload=req.headers["x-studio-upload"];
+    if(process.env.VERCEL==="1" && upload){
+      const part=req.headers["x-studio-part"];
+      if(!browser || !/^[a-f0-9-]{36}$/.test(upload) || size>3*1024*1024 ||
+         !/^(0|1|end1|end2|clear)$/.test(part))return send(400,"Invalid part");
+      const secret=createHash("sha256").update(req.headers.cookie).update(upload).digest();
+      const paths=[0,1].map(i=>"/parts/"+createHash("sha256").update(secret).update(String(i)).digest("hex"));
+      if(part==="clear"){
+        await Promise.all(paths.map(path=>rm(path,{force:true})));
+        return send(200,"");
+      }
+      if(!part.startsWith("end")){
+        const iv=randomBytes(12);
+        const cipher=createCipheriv("aes-256-gcm",secret,iv);
+        const encrypted=Buffer.concat([cipher.update(Buffer.concat(chunks)),cipher.final()]);
+        await save(paths[Number(part)],Buffer.concat([iv,cipher.getAuthTag(),encrypted]));
+        return send(200,"");
+      }
+      const prior=await Promise.all(paths.slice(0,Number(part.at(-1))).map(async path=>{
+        const bytes=await readFile(path);
+        const decipher=createDecipheriv("aes-256-gcm",secret,bytes.subarray(0,12));
+        decipher.setAuthTag(bytes.subarray(12,28));
+        return Buffer.concat([decipher.update(bytes.subarray(28)),decipher.final()]);
+      }));
+      chunks.unshift(...prior);
     }
     const data=await new Response(Buffer.concat(chunks),{headers:{"content-type":req.headers["content-type"]}}).formData();
     const flash=data.get("mode")==="flash";
@@ -243,11 +268,13 @@ Lift shadowed skin ~1 stop across face, neck and hands. True undertones, gentle 
     if(!bytes.length)throw Error();
     await record(flash,payload.usage).catch(()=>console.warn("Could not persist usage"));
     res.writeHead(200,{"Content-Type":mask && bytes[0]===255 && bytes[1]===216?"image/jpeg":"image/png","Cache-Control":"no-store"});
-    res.end(bytes);
+    res.write(bytes);
+    res.end();
   }catch{
     if(!res.destroyed)send(422,"เชื่อมต่อ AI ไม่สำเร็จหรือหมดเวลา");
   }finally{busy=false}
-}).listen(8080);
+}
+if(process.env.VERCEL!=="1")createServer(edit).listen(8080);
 
 
 const gradeLimits={

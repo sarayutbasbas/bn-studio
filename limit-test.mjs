@@ -4,8 +4,8 @@ import {once} from 'node:events'
 import assert from 'node:assert/strict'
 const dir=mkdtempSync(tmpdir()+'/limits-')
 const uri=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64')
-const usage=uri(readFileSync('usage.mjs','utf8').replaceAll('/usage/',dir+'/'))
-const src=readFileSync('online-ai.mjs','utf8').replace('./usage.mjs',usage).replace(/const \[key,code\] = .*;/,'const [key,code]=["mock","12345678901234567890"];').replace('createServer(async','export const server=createServer(async').replace('.listen(8080)','.listen(0,"127.0.0.1")')
+const usage=uri(readFileSync('usage.mjs','utf8').replace('./ai-storage.mjs',new URL('./ai-storage.mjs',import.meta.url).href).replaceAll('/usage/',dir+'/'))
+const src=readFileSync('online-ai.mjs','utf8').replace('./ai-storage.mjs',new URL('./ai-storage.mjs',import.meta.url).href).replace('./usage.mjs',usage).replace(/const \[key,code\] = .*;/,'const [key,code]=["mock","12345678901234567890"];').replace('if(process.env.VERCEL!=="1")createServer(edit)','export const server=createServer(edit)').replace('.listen(8080)','.listen(0,"127.0.0.1")')
 const request=fetch;let calls=0
 global.fetch=async()=>{calls++;return Response.json({data:[{b64_json:'YWJj'}],candidates:[{content:{parts:[{inlineData:{mimeType:'image/png',data:'YWJj'}}]}}]})}
 const {server}=await import(uri(src));await once(server,'listening')

@@ -2,10 +2,10 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 const request=global.fetch;
-const source=readFileSync("online-ai.mjs","utf8")
+const source=readFileSync("online-ai.mjs","utf8").replace("./ai-storage.mjs",new URL("./ai-storage.mjs",import.meta.url).href)
  .replace('import {record,totals,keyQuota} from "./usage.mjs";','const record=async()=>{},totals=async()=>({}),keyQuota=async()=>({});')
  .replace(/const \[key,code\] = .*;/,'const [key,code]=["dummy","12345678901234567890"];')
- .replace("createServer(async","export const server=createServer(async")
+ .replace('if(process.env.VERCEL!=="1")createServer(edit)',"export const server=createServer(edit)")
  .replace(".listen(8080)",'.listen(0,"127.0.0.1")');
 const calls=[];
 global.fetch=async(url,{headers,body})=>{

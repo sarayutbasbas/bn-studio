@@ -5,6 +5,7 @@ services:
     restart: unless-stopped
     volumes:
       - usage:/usage
+      - ./ai-storage.mjs:/ai-storage.mjs:ro
       - ./usage.mjs:/usage.mjs:ro
       - ./online-ai.mjs:/online-ai.mjs:ro
       - ${HOME}/.config/studiobn-ai:/settings:ro

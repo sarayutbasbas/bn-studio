@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {chromium,webkit} from "playwright";
 const dir=await mkdtemp(tmpdir()+"/studio-usage-");
 try{
-  const src=(await readFile("usage.mjs","utf8")).replaceAll("/usage/",dir+"/");
+  const src=(await readFile("usage.mjs","utf8")).replace("./ai-storage.mjs",new URL("./ai-storage.mjs",import.meta.url).href).replaceAll("/usage/",dir+"/");
   const {totals,record,keyQuota}=await import("data:text/javascript;base64,"+Buffer.from(src).toString("base64"));
   await record(true,{input_tokens_details:{text_tokens:100,image_tokens:1000},output_tokens:1000});
   await record(false,{total_tokens:250});

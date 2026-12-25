@@ -1,3 +1,4 @@
+import { fetchEdit } from "./AccessCode";
 import {softenJoin} from "./expandEdits";
 import React, {useLayoutEffect, useRef, useState} from "react";
 import {createPortal} from "react-dom";
@@ -11,7 +12,7 @@ const requestSize=1536;
 
 async function extend(source:Blob,layout,signal:AbortSignal,stage) {
   const endpoint=providers.OpenAI.endpoint;
-  const ready=await fetch(endpoint,{headers:appHeaders,signal,cache:"no-store"});
+  const ready=await fetchEdit(endpoint,{headers:appHeaders,signal,cache:"no-store"});
   if(!ready.ok) throw Error(ready.status===503 ? "กรุณาใส่คีย์ OpenAI ในตั้งค่า AI" : await ready.text());
   if(await ready.text()!=="ready")throw Error("บริการ AI ยังไม่พร้อม");
   const bitmap=await createImageBitmap(source);
@@ -50,7 +51,7 @@ async function extend(source:Blob,layout,signal:AbortSignal,stage) {
     form.set("mask",await mask.convertToBlob({type:"image/png"}),"mask.png");
     signal.throwIfAborted();
     stage(12);
-    const response=await fetch(endpoint,{method:"POST",signal,body:form,headers:appHeaders});
+    const response=await fetchEdit(endpoint,{method:"POST",signal,body:form,headers:appHeaders});
     if(!response.ok)throw Error(await response.text() || "ขยายภาพไม่สำเร็จ");
     stage(92);
     const generated=await createImageBitmap(await response.blob());

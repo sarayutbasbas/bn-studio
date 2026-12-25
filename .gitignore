@@ -7,3 +7,4 @@ dist/
 local-flash/
 *.pem
 *.key
+.vercel

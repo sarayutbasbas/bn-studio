@@ -1,0 +1,8 @@
+.env*
+*.pem
+*.key
+*.log
+local-flash/
+dist/
+node_modules/
+*-test.mjs

@@ -7,3 +7,4 @@ dist
 *.log
 local-flash/
 render-relay/node_modules
+.vercel

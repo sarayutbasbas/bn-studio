@@ -10,7 +10,7 @@ const server = new WebSocketServer({
     try {
       const u = new URL(origin);
       return (
-        u.host === req.headers.host &&
+        (u.host === req.headers.host || origin === "https://bn-studio-three.vercel.app") &&
         (u.protocol === "https:" ||
           ["localhost", "127.0.0.1"].includes(u.hostname))
       );
