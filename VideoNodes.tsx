@@ -46,6 +46,14 @@ export function VideoNodes({
     change(selectNode(grade, next, i));
   }
   const box = React.useRef<HTMLDivElement>(null);
+  // Keep the selected row visible when adding, reordering or reopening the sheet.
+  React.useLayoutEffect(()=>{
+    const row=box.current?.children[index], panel=box.current?.parentElement;
+    if(!row||!panel)return;
+    const bounds=row.getBoundingClientRect(), view=panel.getBoundingClientRect();
+    if(bounds.top<view.top)panel.scrollTop+=bounds.top-view.top-6;
+    else if(bounds.bottom>view.bottom)panel.scrollTop+=bounds.bottom-view.bottom+6;
+  },[index,list.length]);
   const drag = React.useRef<{
     id: number;
     from: number;
@@ -229,6 +237,8 @@ export function VideoNodes({
                 aria-label={
                   (node.locked ? "ปลดล็อก" : "ล็อก") + "โหนด " + (i + 1)
                 }
+                aria-pressed={!!node.locked}
+                className="nodeLock"
                 onClick={() => lock(i)}
               >
                 {node.locked ? <Lock /> : <LockOpen />}
@@ -244,6 +254,7 @@ export function VideoNodes({
                 {node.disabled ? <EyeOff /> : <Eye />}
               </button>
               <button
+                className="nodeDelete"
                 aria-label={"ลบโหนด " + (i + 1)}
                 disabled={node.locked || list.length === 1}
                 onClick={async () => {
@@ -335,6 +346,7 @@ export function VideoNodes({
             }}
           />
         </label>
+        <h3 className="nodeLooksTitle">Cinematic Tones</h3>
         <div className="cineLooks" role="group" aria-label="Cinematic Tones">
           {toneIds.map((t) => (
             <button

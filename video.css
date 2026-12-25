@@ -768,16 +768,16 @@ html.keyboardNavigation .veCompare:has(input:focus-visible) {
 }
 
 .veTitle b,.nodeList .nodeName {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.videoEdit .veControls.nodeSheet {display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.videoEdit .veControls.nodeSheet {display:flex;flex-direction:column;gap:6px;overflow-y:auto}
 .nodeSheet > * {flex:none}
 .nodeSheet > div:not(.nodeList),.nodeList > div {display:flex;align-items:center;justify-content:space-between;gap:4px}
 
 .nodeHead span,.nodeName span {font-size:12px;font-variant-numeric:tabular-nums;color:#bfc1c6}
 .nodeHead span {padding:2px 8px;border-radius:12px;background:#ffffff12;margin-left:4px}
 .videoEdit .nodeSheet button,.videoEdit .nodeTools button {background:transparent;min-height:42px;padding:0 8px;gap:7px;font-size:12px}
-.nodeList {display:grid;gap:8px;min-height:0;grid-auto-rows:84px}
-.nodeSheet .nodeList > div {display:grid;grid-template-columns:42px minmax(0,1fr) 42px 42px;grid-template-rows:42px 36px;position:relative;border-radius:12px;border:1px solid transparent;background:#ffffff0a;gap:2px;padding:0 4px}
-.nodeSheet .nodeList > div[data-current=true] {background:#243853;border-color:#77adf5}
+.nodeList {display:grid;gap:8px;min-height:0;grid-auto-rows:80px}
+.nodeSheet .nodeList > div {display:grid;grid-template-columns:42px minmax(0,1fr) 42px 42px;grid-template-rows:40px 36px;position:relative;border-radius:12px;border:1px solid transparent;background:#ffffff0a;gap:2px;padding:0 4px}
+.nodeSheet .nodeList > div[data-current=true] {background:#ffffff0f;border-color:#8db6f2}
 .nodeList [data-muted=true] .nodeName {opacity:.55}
 .nodeList button:not(.nodeName) {width:42px;flex:none}
 .nodeSheet button svg,.nodeTools button svg,.nodeRename svg {width:18px;height:18px}
@@ -791,8 +791,6 @@ html.keyboardNavigation .veCompare:has(input:focus-visible) {
 .nodeRename {display:flex;align-items:center;gap:8px;padding:0 12px;color:#bfc1c6;background:#0002;border:1px solid #fff2;border-radius:12px}
 .nodeRename input {font:inherit;font-size:16px;color:white;background:transparent;border:0;padding:9px 0;min-width:0;flex:1}
 .videoEdit .nodeActions button {background:#ffffff10;border-radius:12px;flex:1}
-.videoEdit .nodeActions button:first-child {color:#b8d6ff;background:#284163}
-.videoEdit .nodeActions button:last-child {color:#ff9393;flex:0 0 44px}
 .nodeSheet button:disabled {opacity:.32}
 .videoEdit .editorActions > .veHD {font-size:13px;font-weight:700;letter-spacing:.02em}
 .videoEdit .nodeHead .autoGrade {display:inline-flex;align-items:center;gap:5px;flex:none;padding-inline:10px;font-weight:600}
@@ -848,11 +846,9 @@ html.keyboardNavigation .veCompare:has(input:focus-visible) {
 .veMarker[aria-pressed=true]:before {background:#ffce08}
 .videoEdit .trimConfirm {display:flex;justify-content:space-between;padding:8px 18px calc(8px + env(safe-area-inset-bottom))}
 .videoEdit .trimConfirm button:last-child {background:#ffda47;color:#141414}
-.videoEdit .pbList .studioRow button,.videoEdit .scopeModes button {border-radius:20px;min-height:38px;font-size:13px;padding:6px 11px;background:#ffffff0c;border:1px solid #ffffff30}
-.videoEdit .scopeModes button[aria-pressed=true] {background:#488de33b;border-color:#a5c8ff}
+.videoEdit .pbList .studioRow button {border-radius:20px;min-height:38px;font-size:13px;padding:6px 11px;background:#ffffff0c;border:1px solid #ffffff30}
 
 .videoEdit:has(.trimConfirm) > .editorHead {visibility:hidden}
-.videoEdit .studioRow.scopeModes {flex-wrap:wrap;justify-content:center}
 .videoEdit .pbList .studioRow {flex-wrap:wrap;justify-content:center}
 .videoEdit .pbList .studioRow select {min-width:105px;max-width:100%}
 .videoEdit .veFilm .veMarker {z-index:3}
@@ -874,8 +870,16 @@ html.keyboardNavigation .veCompare:has(input:focus-visible) {
   .videoEdit .veTitle.audioHead button.outline:not(.resetSection) {padding-inline:5px}
 }
 .videoEdit .matchTools {display:flex;gap:8px;padding:4px 0;justify-content:center;flex-wrap:wrap}
-.videoEdit .matchTools button {display:inline-flex;align-items:center;gap:6px;font:inherit;padding:6px 12px;border:1px solid #ffffff29;border-radius:10px}
-.videoEdit .matchTools button:last-child {background:#273854;color:#c4ddff}
+.videoEdit .veTitle.title button.curveOpen {margin:0}
+.videoEdit .matchRun {display:flex;align-items:center;gap:5px;margin:6px 0 10px}
+.videoEdit .matchRun button {display:flex;align-items:center;gap:4px;border:1px solid #ffffff30;padding:6px clamp(4px,1.8vw,12px);border-radius:12px;min-height:40px;font:inherit;font-size:clamp(11px,3.3vw,14px);white-space:nowrap;color:#eee}
+.videoEdit .matchRun svg {width:16px;height:16px}
+.videoEdit .matchRun button:disabled {opacity:.5}
+.editorDialog .matchSources {max-height:48dvh;overflow-y:auto;margin:16px 0}
+.editorDialog .matchSources label {display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;font-size:14px;overflow-wrap:anywhere}
+.editorDialog .matchSources label:has(:checked){background:#314364}
+.editorDialog .matchSources input[type=radio]{flex:none;width:18px;height:18px;margin:0;padding:0;appearance:auto;accent-color:#91bcff}
+.matchSources img{width:64px;height:52px;object-fit:cover;border-radius:6px;flex:none}
 .nodeStrength {grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 10px;min-width:0}
 .nodeStrength .rangeTrack {flex:1;min-width:0;display:flex;align-items:center;height:36px}
 .nodeStrength input[type=range] {width:100%;margin:0}
@@ -891,7 +895,6 @@ html.keyboardNavigation .veCompare:has(input:focus-visible) {
 .photoRow .recoveryFlag{position:absolute;left:3px;top:26px;max-width:calc(100% - 6px);background:#493417ed;color:#ffe4ab;font-size:10px;padding:1px 4px;border-radius:5px;white-space:nowrap;pointer-events:none}
 
 .videoEdit .veStage .gradeReference :is(img,video){pointer-events:none;min-height:36px}
-.videoEdit .veTabs button[data-tool=match]{font-size:10px;white-space:nowrap;min-width:68px}
 .videoEdit .proColor {padding:0 14px 8px;display:grid;gap:9px;font-size:13px}
 .videoEdit .proColor label {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .videoEdit .proColor select,.videoEdit .proColor .proPick {background:#ffffff0d;border:1px solid #ffffff26;color:inherit;font:inherit;padding:6px 10px;border-radius:9px;min-height:35px}
@@ -1016,3 +1019,76 @@ dialog.matchPicker[open]{position:fixed;inset:0;margin:auto;width:100%;height:10
 .videoMatchActions details{width:100%;padding:6px;color:#ccc}
 .videoMatchActions summary{color:#bcdaff;cursor:pointer}
 .videoMatchActions button svg{width:16px;height:16px;vertical-align:middle}
+
+/* Video control hierarchy: toolbar actions, mode tabs, tools, primary actions. */
+.videoEdit .vePanel {
+  --ve-head-size:32px;
+  --ve-tool-size:40px;
+  --ve-radius:10px;
+  --ve-label:13px;
+  --ve-line:1px solid #414247;
+  --ve-active:#304563;
+  --ve-blue:#c2ddff;
+}
+.videoEdit .vePanel :is(.gradeHead,.veTitle.title) {
+  align-items:center;gap:8px;font-size:15px;
+}
+.videoEdit .vePanel :is(.gradeHead,.veTitle.title) button.outline {
+  height:var(--ve-head-size);min-height:var(--ve-head-size);border-radius:999px;
+  flex:none;font-size:12px;white-space:nowrap;border:var(--ve-line);
+}
+.videoEdit .vePanel :is(.gradeHead,.veTitle.title) button.outline:not(.resetSection,.hslEye) {padding:0 12px}
+.videoEdit .vePanel :is(.gradeHead,.veTitle.title) button:is(.resetSection,.hslEye) {
+  width:var(--ve-head-size);padding:0;border-radius:50%;
+}
+.videoEdit .vePanel .toolSegments button {font-size:clamp(11px,3.1vw,12px)}
+.videoEdit .vePanel :is(.nodeActions,.nodeTools,.matchTools,.matchRun) {gap:6px}
+.videoEdit .vePanel :is(.nodeActions,.nodeTools,.matchTools,.matchRun,.videoMatchActions,.cineLooks,.colorActions) button:where(:not(.monoSwitch,.matchClipRow button)) {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:var(--ve-label);font-weight:400;min-height:var(--ve-tool-size);
+  padding:0 8px;border-radius:var(--ve-radius);border:var(--ve-line);
+  background:#ffffff08;color:#dddfe4;white-space:nowrap;
+}
+.videoEdit .vePanel :is(.nodeTools,.videoMatchActions) button:is([aria-pressed=true],[aria-expanded=true]) {
+  background:var(--ve-active);color:var(--ve-blue);border-color:#7398c7;
+}
+.videoEdit .vePanel :is(.matchTools,.nodeActions) button {flex:1;min-width:0}
+.videoEdit .vePanel .matchTools {padding:0;flex-wrap:nowrap}
+.videoEdit .vePanel :is(.matchTools,.matchRun) svg {width:17px;height:17px;flex:none}
+.videoEdit .vePanel .matchRun button:last-child,.videoEdit .vePanel .veVideoTools .veAnalyze {
+  background:#376dd1;color:white;border:1px solid transparent;font-weight:600;
+  font-size:var(--ve-label);border-radius:var(--ve-radius);min-height:var(--ve-tool-size);padding:0 14px;
+}
+.videoEdit .vePanel .matchRun button:last-child {margin-left:auto}
+.videoEdit .vePanel .studioTools:has(.matchRun) {padding-top:4px}
+.videoEdit .vePanel .matchModes:has(+ .matchTools + .matchRun) {margin-bottom:4px}
+.videoEdit .vePanel .matchRun {margin-top:4px}
+.videoEdit .vePanel .colorActions button.hslOpen {width:var(--ve-tool-size);height:var(--ve-tool-size);padding:0;flex:none}
+.videoEdit .vePanel .gradeHead b {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.videoEdit .vePanel .nodeSheet .nodeActions button {flex:1;min-width:0}
+.videoEdit .vePanel .nodeSheet .nodeLibrary {flex:none}
+.videoEdit .vePanel .nodeSheet .nodeTools button {flex:1}
+.videoEdit .vePanel .nodeSheet .nodeList button:not(.nodeName) {border-radius:50%;height:36px;width:36px;justify-self:center}
+.videoEdit .vePanel .nodeSheet .nodeName {border-radius:8px}
+.videoEdit .vePanel .nodeSheet .nodeGrip svg {pointer-events:none}
+.videoEdit .videoMatchActions label {display:flex;align-items:center;gap:6px;min-height:36px}
+.videoEdit .videoMatchActions input[type=checkbox] {width:17px;height:17px;accent-color:#5689ed;margin:0}
+.videoEdit .vePanel .videoMatchActions .pairRow button {border-radius:50%;width:32px;height:32px;min-height:32px;padding:0;flex:none}
+.videoEdit .matchOutputs {border-top:var(--line);margin-top:12px;padding-top:8px}
+.videoEdit .vePanel .veControls.nodeSheet {padding-block:6px 14px;gap:6px}
+.videoEdit .nodeList button {min-height:0;height:100%}
+.videoEdit .nodeList .nodeDelete:not(:disabled) {color:#ffa6a6}
+.videoEdit .nodeList .nodeLock[aria-pressed=true] {color:#99c7ff}
+.videoEdit .nodeLibrary {padding:0;margin:0}
+.videoEdit .nodeLibrary .nodeTools {padding:0;margin:0}
+.videoEdit .nodeLooksTitle {font-size:13px;font-weight:500;color:#bec1c8;margin:8px 0 2px}
+.videoEdit .vePanel .cineLooks button {justify-content:flex-start;font-size:12px;overflow:hidden}
+.videoEdit .vePanel .proColor select {font-size:var(--ve-label);min-height:var(--ve-tool-size);border-radius:var(--ve-radius);border:var(--ve-line)}
+.videoEdit .veTabs button[data-tool=match] {white-space:nowrap;min-width:76px}
+@media(max-width:380px) {
+  .videoEdit .vePanel {--ve-label:12px}
+  .videoEdit .vePanel :is(.gradeHead,.veTitle.title) {gap:5px;padding-inline:9px}
+  .videoEdit .vePanel :is(.gradeHead,.veTitle.title) button.outline:not(.resetSection,.hslEye) {padding-inline:8px}
+  .videoEdit .vePanel :is(.matchRun,.matchSections,.colorActions,.cineLooks) button:not(.monoSwitch) {gap:4px;padding-inline:5px}
+  .videoEdit .vePanel .matchRun button:last-child {padding-inline:8px}
+}

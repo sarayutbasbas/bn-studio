@@ -2172,9 +2172,13 @@ function App() {
     const entries=analysis.current.get(image)??new Map();
     if(entries.has(kind))return entries.get(kind);
     const subject=kind==="depth"?entries.get("subject"):undefined;
-    const result=await runSegment(kind,signal,!!subject);
+    let result=await runSegment(kind,signal,!!subject);
+    if(kind==="smartSubject"){
+      const {preciseSubject}=await import("./preciseSubject");
+      result=await preciseSubject(image,result,signal);
+    }
     const candidate=(kind==="subject"||kind==="smartSubject")?result:!subject&&result.subject;
-    if(candidate?.portrait){
+    if(kind!=="smartSubject"&&candidate?.portrait){
       await import("./refinePerson").then(m=>m.refinePerson(image,candidate,signal)).catch(()=>signal.throwIfAborted());
     }
     if(subject)result.subject=subject;
@@ -4695,7 +4699,7 @@ function App() {
       )}
       {detect && (
         <div className="busy">
-          <AIProgress kind="detect" label={detect === "บิวตี้" ? "กำลังตรวจจับใบหน้าและร่างกายใหม่…" : detect === "ตรวจจับระยะโฟกัส" ? "กำลังแยกตัวแบบและประเมินความลึก…" : "กำลังตรวจจับ" + detect.slice(5) + "…"} cancel={cancelAI}/>
+          <AIProgress kind="detect" label={detect === "บิวตี้" ? "กำลังตรวจจับใบหน้าและร่างกายใหม่…" : detect === "ตรวจจับระยะโฟกัส" ? "กำลังแยกตัวแบบและประเมินความลึก…" : detect==="AI เลือกตัวแบบ" ? "AI กำลังแยกตัวแบบออกจากพื้นหลัง…" : "กำลังตรวจจับ" + detect.replace(/^เลือก/,"") + "…"} cancel={cancelAI}/>
         </div>
       )}
       {(modal === "ส่งออกภาพ" || modal === "แชร์ภาพ") && (
@@ -4710,7 +4714,7 @@ function App() {
       )}
       {clip&&<VideoEditor matchLibrary={{
         items:ordered.filter(p=>p.video&&!p.collage&&p.id!==clip.photo.id),
-        previous:ordered.slice(0,Math.max(0,clipIndex)).reverse().find(p=>p.video&&!p.collage),
+        editedClips:galleryItems.filter(p=>p.video&&p.edited&&!p.collage&&p.id!==clip.photo.id),
         load:storedFile,read:id=>db.photos.get(id),save:saveClipGrade,
         saveLook:async(data,reference)=>{
           const result=await ask({title:"บันทึกพรีเซ็ต Match",value:"",label:"ชื่อพรีเซ็ต",action:"บันทึก",albums:presetAlbums(),album:""});

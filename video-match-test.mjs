@@ -45,11 +45,14 @@ try {
       Math.abs(film.x + film.width + 16 - 380) < 2,
   );
   await tap("Color Match");
-  assert.equal(await p.locator(".matchTools button").count(), 1);
+  assert.equal(await p.locator(".matchTools button").count(), 2);
   const mode = (name) => p.getByRole("tab", { name, exact: true });
   assert.equal(await mode("Natural").getAttribute("aria-selected"), "true");
   await mode("Portrait").tap();
   await p.locator(".matchTools input").setInputFiles("public/Dolomites.jpg");
+  const row=await p.locator(".matchRun button").evaluateAll(els=>els.map(el=>[el.innerText,el.offsetTop,el.getBoundingClientRect().right]));
+  assert.deepEqual(row.map(r=>r[0].trim()),["จับคู่จุด","จับคู่พื้นที่","จับคู่สี"]);
+  assert.ok(row.every(r=>r[1]===row[0][1]&&r[2]<=390));
   await tap("จับคู่สี");
   await p.locator(".matchSections").waitFor({ timeout: 35000 });
   const section = (label) =>

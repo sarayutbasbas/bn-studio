@@ -3809,7 +3809,7 @@ main:has(> .sheetBack .exportSheet) article > footer,
 .portraitSwitcher button[aria-pressed=true] {color:#fff;background:#515158}
 #photoMeter{position:fixed;top:calc(env(safe-area-inset-top,0px) + 74px);left:12px;z-index:30;pointer-events:none;white-space:pre-line;background:#121417dc;color:#fff;font:12px/1.55 system-ui;font-variant-numeric:tabular-nums;border-radius:10px;padding:8px 12px;max-height:35dvh;overflow:hidden}
 .maskCreateActions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.maskCreateActions button.outline {display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 4px;font-size:clamp(12px,3.6vw,15px)}
+.maskCreateActions button.outline {display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;padding:0 11px;font-size:clamp(12px,3.6vw,15px)}
 .maskCreateActions button:first-child svg {color:#9ecaff}
 .galleryPage button.addPhoto.pasteVideos:not(.sharePhotos,.deletePhotos){
   left:50%;right:auto;transform:translateX(-50%);width:min(158px,calc(100vw - 156px));

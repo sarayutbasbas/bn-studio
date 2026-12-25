@@ -2856,11 +2856,12 @@ export function VideoEditor({
                           editMatch, matchDefaults,
                         )}
                       </>}
+                      {reference.outputs}
                     </>
                   )}
                   {tab === 10 && <Keys {...{ g, set, time, video }} />}
                   {tab === 11 && (
-                    <div className="studioRow scopeModes">
+                    <div className="scopeModes toolSegments" role="group" aria-label="รูปแบบสโคป">
                       {scopes.map((name, i) => (
                         <button
                           key={name}
@@ -3284,6 +3285,11 @@ export function VideoEditor({
             measured={analysis}
             cancel={stop}
           />
+        </div>
+      )}
+      {reference.matching && (
+        <div className="busy" role="dialog" aria-label="กำลังจับคู่สี">
+          <AIProgress kind="process" label={reference.progress} cancel={reference.cancelMatch}/>
         </div>
       )}
       {autoBusy && (

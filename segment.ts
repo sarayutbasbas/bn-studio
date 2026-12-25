@@ -167,9 +167,10 @@ async function smartSubject(image:ImageBitmap){
       Math.floor((1-x-u*(1-2*x))*other.w)];
     alpha[i]=first&&other?a*.42+b*.58:a??b;
   }
-  const mask=await subjectMask(image,{alpha,w,h});
+  const mask={alpha,w,h};
   // Joint bilateral upsampling follows source colour boundaries at the silhouette.
-  const width=Math.round(image.width*768/side)||1,height=Math.round(image.height*768/side)||1;
+  // MediaPipe float masks require aligned rows on mobile and desktop.
+  const width=Math.max(4,Math.round(image.width*192/side)*4),height=Math.round(image.height*768/side)||1;
   const ctx=new OffscreenCanvas(width,height).getContext("2d")!;
   ctx.drawImage(image,0,0,width,height);
   const rgb=ctx.getImageData(0,0,width,height).data;
@@ -191,7 +192,8 @@ async function smartSubject(image:ImageBitmap){
     out[i]=sum/total;
   }
   if(!out.some(v=>v>127))throw Error("ไม่พบตัวแบบ ลองเลือกด้วยแปรง");
-  return {...mask,alpha:out,w:width,h:height};
+  const scene=await infer(image,"people").catch(()=>null);
+  return {...mask,alpha:out,w:width,h:height,scene};
 }
 
 self.onmessage = async ({ data: { image, kind, hasSubject } }) => {

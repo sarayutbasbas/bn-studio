@@ -1,6 +1,6 @@
 import { MatchPicker } from "./MatchPicker";
 import { swatch, type MatchPair } from "./colorMatch";
-import { Pipette, Scan } from "lucide-react";
+import { Pipette, Scan, Film } from "lucide-react";
 import { expandMatch, nodes, renderNodes } from "./gradeStack";
 import { bakePixels, downloadCube } from "./Cube";
 import { filmDefaults } from "./filmSettings";
@@ -34,7 +34,7 @@ export function useReference(
     time: () => number;
     saveLook: (data: Uint8Array, ref: string) => Promise<boolean>;
     items: { id: string; src: string; name?: string }[];
-    previous?: { id: string };
+    editedClips: { id:string; name?:string; src:string }[];
     file: File;
     luts: Grade["cube"][];
     load: (id: string) => Promise<File>;
@@ -49,7 +49,8 @@ export function useReference(
     ) => Promise<void>;
     ask: (options: {
       title: string;
-      message: string;
+      message?: string;
+      content?: React.ReactNode;
       action: string;
     }) => Promise<boolean>;
   },
@@ -192,7 +193,22 @@ export function useReference(
     if (g.lutName && !cube) throw Error("lut");
     return { file: await library.load(id), grade: { ...g, cube } };
   }
-  async function match(kind: "current" | "previous" | "batch" = "current") {
+  async function chooseSource(){
+    const clips=library.editedClips;
+    let selected=clips[0]?.id;
+    const ok=await library.ask({
+      title:"เลือกคลิปที่แต่งแล้ว",
+      action:clips.length?"เริ่มจับคู่สี":"ตกลง",
+      content:clips.length?<article className="matchSources">
+        {clips.map((item,i)=><label key={item.id}>
+          <input type="radio" name="matchSource" defaultChecked={i===0} onChange={()=>{selected=item.id}}/>
+          <img loading="lazy" src={item.src} alt=""/>{item.name||"คลิป "+(i+1)}
+        </label>)}
+      </article>:<p>ยังไม่มีคลิปอื่นที่แต่งแล้วในคลัง</p>
+    });
+    if(ok&&selected)await match("clip",selected);
+  }
+  async function match(kind: "current" | "clip" | "batch" = "current", sourceId?:string) {
     if (job.current) return;
     if (
       kind === "batch" &&
@@ -209,12 +225,14 @@ export function useReference(
     const run = (job.current = new AbortController()),
       signal = run.signal;
     setMatching(true);
-    report("กำลังวิเคราะห์…");
+    report("กำลังวิเคราะห์และจับคู่สี…");
     try {
+      await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+      signal.throwIfAborted();
       frame();
       let target: Reference;
-      if (kind === "previous") {
-        const prev = await clip(library.previous.id);
+      if (kind === "clip") {
+        const prev = await clip(sourceId!);
         [target] = await analyzeVideo(prev.file, signal, prev.grade);
       } else if (media.movie && multi) {
         [target] = await analyzeVideo(media.url, signal);
@@ -261,12 +279,12 @@ export function useReference(
           target,
           mode,
           signal,
-          kind === "previous" ? [] : pairs,
+          kind === "clip" ? [] : pairs,
           true,
         );
 
         signal.throwIfAborted();
-        if (kind === "previous") {
+        if (kind === "clip") {
           setDuration(0);
           toggle(true);
           setMedia({
@@ -376,22 +394,27 @@ export function useReference(
           <Images />
           {media ? "เปลี่ยนภาพ" : "ภาพอ้างอิง"}
         </button>
-        {media && (
-          <button disabled={!ready || matching} onClick={() => match()}>
-            <Palette />
-            {matching ? "กำลังจับคู่สี…" : "จับคู่สี"}
-          </button>
-        )}
+        <button disabled={matching} onClick={chooseSource}><Film/>จับคู่กับคลิป</button>
       </div>
+      {media&&<div className="matchRun">
+                <button
+                  disabled={!ready||matching||pairs.length >= 10}
+                  onClick={() => openPick(false)}
+                >
+                  <Pipette /> จับคู่จุด
+                </button>
+                <button
+                  disabled={!ready||matching||pairs.length >= 10}
+                  onClick={() => openPick(true)}
+                >
+                  <Scan /> จับคู่พื้นที่
+                </button>
+        <button disabled={!ready||matching} onClick={()=>match()}><Palette/>จับคู่สี</button>
+      </div>}
       <div className="videoMatchActions">
-        {matching ? (
+        {!matching && (
           <>
-            <span role="status">{progress}</span>
-            <button onClick={() => job.current?.abort()}>หยุด</button>
-          </>
-        ) : (
-          <>
-            {(media || library.previous) && (
+            {(media || library.editedClips.length>0) && (
               <label>
                 <input
                   type="checkbox"
@@ -403,18 +426,6 @@ export function useReference(
             )}
             {media && ready && (
               <>
-                <button
-                  disabled={pairs.length >= 10}
-                  onClick={() => openPick(false)}
-                >
-                  <Pipette /> จับคู่จุด
-                </button>
-                <button
-                  disabled={pairs.length >= 10}
-                  onClick={() => openPick(true)}
-                >
-                  <Scan /> จับคู่พื้นที่
-                </button>
                 {picker && (
                   <MatchPicker
                     {...picker}
@@ -455,39 +466,6 @@ export function useReference(
                 {pairs.length > 0 && <small>กดจับคู่สีเพื่อใช้น้ำหนักใหม่</small>}
               </>
             )}
-            {active?.global.cm12 === 2 && (
-              <>
-                {score && (
-                  <details>
-                    <summary>Overall Match · {score.overall}%</summary>
-                    แสง {score.light}% · สี {score.color}% · คอนทราสต์{" "}
-                    {score.contrast}% · ผิว{" "}
-                    {score.skin == null ? "ข้อมูลไม่พอ" : score.skin + "%"}
-                    <div>
-                      ความใกล้เคียงทางสถิติของเฟรมตัวแทนฉากแรกกับ REF ณ ตอนจับคู่
-                      ไม่ยืนยันความเหมือนทางสายตา
-                    </div>
-                  </details>
-                )}
-                {!active.global.cm112 && (
-                  <button
-                    disabled={active.locked}
-                    onClick={() => {
-                      const next = expandMatch(grade, library.index);
-                      if (next) apply(next);
-                      else notify("ต้องมีพื้นที่ว่างอีก 5 โหนด");
-                    }}
-                  >
-                    แยกเป็น 6 โหนด
-                  </button>
-                )}
-                <button onClick={() => saveLook(false)}>บันทึกพรีเซ็ต Match</button>
-                <button onClick={() => saveLook(true)}>
-                  ส่งออก Match .cube
-                </button>
-                {!!active.global.cm200 && <small>บันทึกโทนของฉากที่กำลังดู</small>}
-              </>
-            )}
             {media?.movie && (
               <label>
                 <input
@@ -497,9 +475,6 @@ export function useReference(
                 />{" "}
                 วิเคราะห์หลายเฟรมจาก REF
               </label>
-            )}
-            {library.previous && (
-              <button onClick={() => match("previous")}>จับคู่กับคลิปก่อนหน้า</button>
             )}
             {media && ready && library.items.length > 0 && (
               <button aria-expanded={batch} onClick={() => setBatch(!batch)}>
@@ -535,6 +510,41 @@ export function useReference(
         )}
       </div>
     </>
+  );
+  const outputs=active?.global.cm12===2&&(
+    <div className="videoMatchActions matchOutputs">
+
+                {score && (
+                  <details>
+                    <summary>Overall Match · {score.overall}%</summary>
+                    แสง {score.light}% · สี {score.color}% · คอนทราสต์{" "}
+                    {score.contrast}% · ผิว{" "}
+                    {score.skin == null ? "ข้อมูลไม่พอ" : score.skin + "%"}
+                    <div>
+                      ความใกล้เคียงทางสถิติของเฟรมตัวแทนฉากแรกกับ REF ณ ตอนจับคู่
+                      ไม่ยืนยันความเหมือนทางสายตา
+                    </div>
+                  </details>
+                )}
+                {!active.global.cm112 && (
+                  <button
+                    disabled={active.locked}
+                    onClick={() => {
+                      const next = expandMatch(grade, library.index);
+                      if (next) apply(next);
+                      else notify("ต้องมีพื้นที่ว่างอีก 5 โหนด");
+                    }}
+                  >
+                    แยกเป็น 6 โหนด
+                  </button>
+                )}
+                <button onClick={() => saveLook(false)}>บันทึกพรีเซ็ต Match</button>
+                <button onClick={() => saveLook(true)}>
+                  ส่งออก Match .cube
+                </button>
+                {!!active.global.cm200 && <small>บันทึกโทนของฉากที่กำลังดู</small>}
+
+    </div>
   );
   const visibilityButton = media && (
     <button
@@ -706,7 +716,7 @@ export function useReference(
     setMedia(data?.image?{url:data.image,movie:false}:undefined);
     save(data).catch(()=>notify("บันทึกภาพอ้างอิงไม่ได้"));
   }
-  return { controls, overlay, visibilityButton, restoreReference,
+  return { outputs, matching, progress, cancelMatch:()=>job.current?.abort(), controls, overlay, visibilityButton, restoreReference,
     snapshotRef:()=>image.current?{image:image.current,...position,hidden:!show}:undefined };
 }
 export function Monitor({ video, stats }) {

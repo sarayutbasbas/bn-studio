@@ -56,7 +56,8 @@ try {
   await tap("กลับ");
   await p.locator(".photoRow button[data-tile]").first().tap();
   await p.locator(".veFilm canvas").waitFor();
-  await tap("โหนดสี");
+  // Reopening a clip can restore its last tool automatically.
+  if(!await p.locator(".nodeSheet").isVisible())await tap("โหนดสี");
   await tap("ปลดล็อกโหนด 1");
   await tap("Snapshot");
   await p.locator(".nodeLibrary > div button").first().tap();

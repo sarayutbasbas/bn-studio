@@ -17,15 +17,29 @@ try {
   const tap = (name) =>
     p.getByRole("button", { name, exact: true }).first().tap();
   const input = p.locator("input[type=file]").first();
-  for (const f of process.argv.slice(2)) {
-    await input.setInputFiles(f);
+  await input.setInputFiles(process.argv.slice(2));
+  await p.locator("[data-tile]").nth(2).waitFor();
+  for(const i of [0,2]){
+    await p.locator("[data-tile]").nth(i).tap();
     await p.locator(".veFilm canvas").waitFor();
+    await p.locator('.veControls input[aria-label="การรับแสง"]').fill("0.10");
+    await p.waitForTimeout(500);
     await tap("กลับ");
     await p.locator("[data-tile]").first().waitFor();
   }
   await p.locator("[data-tile]").nth(1).tap();
+  await p.locator(".veFilm canvas").waitFor();
   await tap("Color Match");
-  await tap("จับคู่กับคลิปก่อนหน้า");
+  await tap("จับคู่กับคลิป");
+  const options=p.locator(".matchSources input");
+  assert.equal(await options.count(),2);
+  await options.last().check();
+  assert.equal(await p.locator(".matchSources input:checked").count(),1);
+  await tap("เริ่มจับคู่สี");
+  const popup=p.locator(".busy .peopleProgress");
+  await popup.waitFor();
+  const box=await popup.boundingBox();
+  assert.ok(Math.abs(box.y+box.height/2-422)<10);
   await p.locator(".matchSections").waitFor();
   await p.locator(".matchTools input").setInputFiles(process.argv[2]);
   await tap("เลือกหลายคลิป");

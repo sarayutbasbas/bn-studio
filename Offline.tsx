@@ -25,7 +25,7 @@ const features: [string, string[], string][] = [
   ],
   ["ตรวจผู้คนในรีทัช", ["/people.tflite", "/magic_touch.tflite", "/pose.task", ...vision], "ลบผู้คนด้วย OpenAI ต้องใช้อินเทอร์เน็ต"],
   ["เลือกคนและท้องฟ้า", ["/scene.onnx", wasm], "มาสก์อัตโนมัติ"],
-  ["ตัวแบบและพื้นหลัง", ["/subject.onnx", wasm], "มาสก์และช่วยแยกโฟกัส"],
+  ["ตัวแบบและพื้นหลัง", ["/subject.onnx", "/pose.task", "/scene.onnx", "/hair.tflite", "/magic_touch.tflite", ...vision, wasm], "มาสก์และช่วยแยกโฟกัส"],
   ["เลนส์เบลอและโฟกัส", ["/depth.onnx", wasm, "/subject.onnx"], "รวมการแยกตัวแบบ"],
 ];
 const files = [...new Set(features.flatMap(([, paths]) => paths))];
