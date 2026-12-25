@@ -1,0 +1,219 @@
+button:is(.peopleLaunch,.objectLaunch),
+.peopleDialog :is(.peopleRow, .peopleProgress) button,
+.peopleDialog .personPin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: white;
+  font: inherit;
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  background: transparent;
+  border-radius: 30px;
+}
+.removalActions {
+  display:flex;gap:6px;width:max-content;max-width:98%;overflow-x:auto;scrollbar-width:none;
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+button:is(.peopleLaunch,.objectLaunch) {
+  white-space: nowrap;
+  background: #262626f5;
+  border: 2px solid #ffffff26;
+  box-shadow: 0 3px 12px #0006;
+  padding: 0 11px;
+}
+.peopleDialog[open] {
+  display: flex;
+  flex-direction: column;
+  background: black;
+  color: white;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  border: 0;
+  padding: env(safe-area-inset-top) 0 0;
+  margin: 0;
+  box-sizing: border-box;
+  font: inherit;
+}
+.peopleStage {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  grid-template-columns: 100%;
+  grid-template-rows: 100%;
+}
+.peopleStage > div {
+  position: relative;
+}
+.peopleStage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+dialog.peopleDialog section:has(.brushHeader) {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--panel);
+  margin-bottom: env(safe-area-inset-bottom);
+  text-align: center;
+  max-height: var(--sheet-space, 360px);
+}
+.peopleControls {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 18px 10px;
+}
+.peopleControls .rangeTrack {
+  background: linear-gradient(#86878c,#86878c) center / 100% 3px no-repeat;
+}
+.peopleControls .rangeTrack input[type=range] {
+  background-image: none !important;
+  height: 32px;
+}
+.peopleControls > span {
+  display: block;
+  color: #ccc;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.peopleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.peopleDialog .personPin[aria-pressed="true"] {
+  background: #316cdb;
+}
+.peopleDialog button:disabled {
+  opacity: 0.4;
+}
+.peopleDialog .personPin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  width: 36px;
+  min-height: 36px;
+  background: #17171788;
+  border: 1px solid white;
+}
+.peopleDialog .personPin svg {
+  fill: #ffffff60;
+}
+.peopleRow.variants {
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+.peopleRow.variants > button:last-of-type {
+  background: #ffffff12;
+}
+.peopleDialog .peopleMenu {
+  z-index: 4;
+  position: absolute;
+  right: 6%;
+  bottom: 70%;
+  display: grid;
+  border: 1px solid #ffffff25;
+  border-radius: 20px;
+  background: #343434;
+  box-shadow: 0 5px 25px #0008;
+  padding: 8px;
+}
+.peopleDialog p {
+  color: #ffcb99;
+  font-size: 13px;
+  margin: 4px;
+}
+.peopleDialog section:has(.peopleProgress) {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #0006;
+  z-index: 3;
+}
+.peopleProgress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: min(244px, 85vw);
+  box-sizing: border-box;
+  color: #fafafa;
+  background: #202022f7;
+  border: 1px solid #ffffff25;
+  border-radius: 24px;
+  padding: 22px 12px 14px;
+  box-shadow: 0 10px 40px #0005;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.aiMeter {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  margin-bottom: 13px;
+}
+.aiMeter svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: #ffffff20;
+  stroke-width: 4;
+}
+.aiMeter circle + circle {
+  stroke: #f7f7fa;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.25s linear;
+}
+.aiEta {
+  color: #d4d4da;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.aiNotice {
+  color: #b5b5bf;
+  font-size: 11px;
+  margin-top: 6px;
+}
+dialog .peopleProgress button {
+  min-height: 40px;
+  border-radius: 24px;
+  background: #ffffff12;
+  color: #eee;
+  border: 1px solid #ffffff18;
+  padding: 0 22px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.peopleLens {
+  top: calc(env(safe-area-inset-top) + 12px);
+  z-index: 5;
+}
+.peopleLens[hidden] {
+  display: none;
+}
+@media(max-width:760px) {
+  main[data-retouch] .removalActions {bottom:calc(min(117px,var(--sheet-space)) + 12px)}
+  main[data-retouch][data-sizing] .removalActions {visibility:hidden}
+}

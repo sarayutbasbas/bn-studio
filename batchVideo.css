@@ -1,0 +1,57 @@
+dialog.batchVideo {
+  background: #202124;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 18px;
+  width: min(90vw, 410px);
+  max-height: 80dvh;
+  overflow: auto;
+  font: inherit;
+  font-size: 14px;
+  margin: auto;
+}
+.batchVideo::backdrop {
+  background: #000a;
+}
+.batchVideo header,
+.batchVideo a,
+.batchVideo button,
+.batchVideo label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.batchVideo header {
+  justify-content: space-between;
+  font-size: 17px;
+}
+.batchVideo button,
+.batchVideo a {
+  background: #34363c;
+  color: white;
+  font: inherit;
+  justify-content: center;
+  border: none;
+  border-radius: 12px;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 8px;
+  width: 100%;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.batchVideo header button {
+  width: 44px;
+  border-radius: 50%;
+  margin: 0;
+}
+.batchVideo p {
+  color: #c5c8ce;
+  margin: 12px 0;
+}
+.batchVideo progress {
+  width: 100%;
+  accent-color: #87afff;
+}
+.batchVideo select{font:inherit;color:inherit;background:#303136;padding:7px;border:1px solid #ffffff35;border-radius:10px;max-width:62%;margin-left:auto}

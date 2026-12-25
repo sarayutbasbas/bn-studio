@@ -1,0 +1,1 @@
+Depth Anything V2 Small (quantized ONNX). https://huggingface.co/onnx-community/depth-anything-v2-small — Apache 2.0, see depth-LICENSE.txt

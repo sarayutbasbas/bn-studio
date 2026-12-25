@@ -1,0 +1,35 @@
+services:
+  ai:
+    image: node:24-alpine
+    command: ["node", "/online-ai.mjs"]
+    restart: unless-stopped
+    volumes:
+      - usage:/usage
+      - ./usage.mjs:/usage.mjs:ro
+      - ./online-ai.mjs:/online-ai.mjs:ro
+      - ${HOME}/.config/studiobn-ai:/settings:ro
+  relay:
+    build: ./render-relay
+    restart: unless-stopped
+    read_only: true
+    mem_limit: 256m
+  web:
+    depends_on: [ai, relay]
+    build: .
+    image: studiobn:local
+    ports:
+      - "9001:80"
+    restart: unless-stopped
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: always
+    user: "501:20"
+    command: tunnel --no-autoupdate --url http://web:80 run --token-file /run/secrets/tunnel-token
+    volumes:
+      - /Users/basukekung/.config/studiobn/tunnel-token:/run/secrets/tunnel-token:ro
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  usage:

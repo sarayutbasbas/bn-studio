@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import {createServer} from "vite";
+const server=await createServer({configFile:false,server:{middlewareMode:true}});
+try{
+  const {videoSections,copyVideo,pasteVideo}=await server.ssrLoadModule("/videoClipboard.ts");
+  const {nodes}=await server.ssrLoadModule("/gradeStack.ts");
+  const match={name:"Match",global:{anchor0:1,cm12:2,cm113:42,cm112:1,matchStrength:70,nodeOpacity:80},matchReport:{reference:"data:test"}};
+  const grade={global:{temp:45,exposure:1,proLift:30},name:"Main",upstream:[match,{...match,global:{...match.global,cm112:2}}],downstream:[{name:"Film",disabled:true,locked:true,global:{cineSkin:34}}],crop:{rotation:90},lutName:"look",lutAmount:70,keys:[{time:5}],fadeIn:2,volume:40};
+  const old={global:{temp:14,exposure:-1},trim:{start:2,end:8},stabilization:{power:34},volume:20};
+  const clip=JSON.parse(JSON.stringify(copyVideo(grade,videoSections,10)));
+  const cube={name:"look"};
+  const result=pasteVideo(old,clip,20,[cube]);
+  assert.deepEqual(nodes(result),nodes(grade));
+  assert.equal(result.keys[0].time,10);
+  assert.equal(result.cube,cube);
+  assert.equal(result.trim,old.trim);
+  assert.equal(result.stabilization,old.stabilization);
+  assert.equal(result.volume,40);
+  assert.equal(clip.ref.image,"data:test");
+  const selected=copyVideo(grade,["Color Match"],10);
+  const matched=pasteVideo(old,selected,10,[]);
+  assert.deepEqual(matched.global,old.global);
+  assert.deepEqual(matched.downstream.map(n=>n.global),grade.upstream.map(n=>n.global));
+  assert.deepEqual(matched,pasteVideo(matched,selected,10,[]));
+  const partial=pasteVideo(old,copyVideo(grade,["แสง"],10),10,[]);
+  assert.deepEqual(partial.global,{temp:14,exposure:1});
+  assert.equal(partial.volume,20);
+  assert.throws(()=>pasteVideo(old,clip,10,[]),/LUT/);
+  console.log("Video clipboard OK");
+}finally{await server.close()}

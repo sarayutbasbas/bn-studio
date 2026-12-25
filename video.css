@@ -1,0 +1,1018 @@
+.photoRow .mediaBadge[data-kind="photo"] {
+  background: #101014a6;
+}
+.photoRow .mediaBadge[data-kind="video"] {
+  background: #101014da;
+  font-variant-numeric: tabular-nums;
+}
+html:has(.videoEdit[open]), body:has(.videoEdit[open]) {
+  overflow: clip;
+  overscroll-behavior: none;
+}
+.videoEdit[open] {
+  background: #000;
+  color: #eee;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: none;
+  padding-inline: 0;
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow: clip;
+  font: inherit;
+  --bar: var(--panel);
+}
+.videoEdit .veStage > video {
+  position: absolute;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+.videoEdit
+  button:where(
+    :not(
+      .collage *,
+      .editorHead *,
+      .exportSheet *,
+      .veTitle.title *,
+      .colorActions *,
+      .zoneBar *,
+      .gradeHead *,
+      .veMixer *,
+      .pb *,
+      .pbMenu *,
+      .toolSegments *,
+      .curveChannels *,
+      .veTabs *,
+      .historyPanel *,
+      .morePanel *,
+      .copySettings *
+    )
+  ),
+.videoEdit select:not(.glowStyle select, .exportSheet select) {
+  font: inherit;
+  color: inherit;
+  border-radius: 22px;
+  padding: 6px 14px;
+  background: #ffffff0c;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.videoEdit
+  button:where(
+    :not(
+      .collage *,
+      .editorHead *,
+      .exportSheet *,
+      .veTitle.title *,
+      .colorActions *,
+      .zoneBar *,
+      .gradeHead *,
+      .veMixer *,
+      .pb *,
+      .pbMenu *,
+      .toolSegments *,
+      .curveChannels *,
+      .veTabs *,
+      .historyPanel *,
+      .morePanel *,
+      .copySettings *
+    )
+  )[aria-pressed="true"] {
+  background: #38393c;
+  color: white;
+}
+.veTop,
+.vePlay,
+.veTitle,
+.veTabs,
+.veParts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 6px 14px;
+  background: var(--bar);
+  flex: none;
+}
+.veTop {
+  background: transparent;
+}
+.veTop button {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: #222;
+  box-shadow: inset 0 0 2px #ffffff44;
+}
+.veStage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  grid-template-rows: minmax(0, 1fr);
+}
+.veStage canvas {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.videoEdit .veVideoTools .veAnalyze {
+  justify-self: center;
+  width: fit-content;
+  padding: 8px 20px;
+  margin: 5px 0;
+  background: #376dd1;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+}
+.vePlay {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 0 6px;
+  padding-inline: 10px max(10px, env(safe-area-inset-right));
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background: var(--bar);
+}
+.veFilm input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+html.keyboardNavigation .veFilm:has(input:focus-visible) {
+  outline: 2px solid #83afff;
+  outline-offset: 3px;
+}
+.vePlay > .veClock {
+  grid-area: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px;
+  color: #85858d;
+  font-size: clamp(11px, 3.1vw, 13px);
+  line-height: 1.25;
+}
+.veClock > span:first-child {
+  color: #fafafa;
+  text-align: right;
+}
+.vePlay > .veFilm {grid-area: 1 / 2 / 3 / 3;}
+.videoEdit .vePlay > button {
+  grid-area: 2 / 1;
+  justify-self: center;
+  touch-action: manipulation;
+  width: 38px;
+  padding: 0;
+  flex: none;
+}
+.veTrim[data-expanded="false"] {
+  padding-bottom: 0;
+}
+.veTrim[data-expanded="false"] .veBounds {
+  border-color: #ddd;
+}
+.veTrim[data-expanded="false"] .veBounds button:before {
+  background: linear-gradient(#555, #555) center/2px 21px no-repeat #ddd;
+}
+
+.veTitle b {
+  margin-right: auto;
+}
+.veTitle button {
+  font-size: 13px;
+  min-height: 32px;
+  border: 1px solid #ffffff30;
+  padding: 4px 12px;
+}
+.veParts,
+.veTabs {
+  justify-content: center;
+  border-top: 1px solid #ffffff17;
+  font-size: 13px;
+}
+.veControls {
+  height: clamp(100px, 23dvh, 270px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px max(18px, calc(50% - 320px));
+  background: var(--bar);
+}
+.veControls .slider {
+  margin: 0;
+}
+.veTabs button {
+  flex-direction: column;
+  flex: 1;
+  max-width: 94px;
+  gap: 2px;
+  border-radius: 9px;
+  color: #bfc1c6;
+  background: none;
+  padding: 5px;
+}
+.videoEdit [role="alert"] {
+  color: #ffc0b5;
+  text-align: center;
+}
+.veShade .exportSheet :is(select, input, button) {
+  font-family: inherit;
+}
+.veShade .exportSheet select { max-width: 65%; }
+.veShade .exportSheet small {
+  position:static; display:block; transform:none; background:none;
+  padding:0; margin:12px 0; text-align:center; color:#c4c6cc;
+  font-size:13px; line-height:1.5; white-space:normal;
+}
+.veShade .exportSheet .vePrimary {justify-content:center;margin-top:16px}
+@media (max-height: 520px) {
+  .videoEdit .veControls {
+    height: 76px;
+  }
+  .veTabs button {
+    flex-direction: row;
+  }
+  .veTop,
+  .veTitle,
+  .veParts,
+  .vePlay,
+  .veTabs {
+    padding-block: 1px;
+  }
+}
+.videoEdit .vePlay input,
+.videoEdit .veShade input[type="range"] {
+  background-image: linear-gradient(#68696e, #68696e);
+}
+.veShade input[type="number"] {
+  width: 108px;
+  border-radius: 12px;
+  border: 1px solid #ffffff30;
+  background: #323338;
+  color: white;
+  padding: 7px;
+  font-size: 16px;
+  text-align: center;
+}
+.veShade .vePrimary:disabled {
+  opacity: 0.45;
+}
+
+.videoEdit .vePanel.veGrade,
+.videoEdit .vePanel.veMix {
+  height: auto;
+  min-height: 0;
+}
+/* Let the filmstrip take its actual height without clipping the grading wheel. */
+.videoEdit .veDock:has(> .veGrade) {
+  max-height: none;
+}
+.videoEdit .veGrade {
+  --grade-wheel: min(47vw, 22dvh, max(110px, calc(var(--dock-content) - 170px)));
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.videoEdit .veGrade .veControls {
+  height: calc(var(--grade-wheel) + 74px);
+  padding: 4px max(14px, calc(50% - 320px)) 14px;
+}
+.videoEdit .veGrade .wheel {
+  width: var(--grade-wheel);
+  touch-action: none;
+}
+.videoEdit .gradeHead {
+  padding: 6px 14px;
+  border-bottom: var(--line);
+  flex: none;
+}
+.videoEdit .gradeHead button.outline {
+  border: 1px solid #414247;
+  background: transparent;
+  color: #c4c6ca;
+  min-height: 32px;
+  font-size: 12px;
+}
+.videoEdit .veGrade .zoneDetails {
+  margin-bottom: 8px;
+}
+.videoEdit .veGrade .zoneBar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.videoEdit .veGrade .zoneBar button[data-edited="true"]::after {
+  bottom: 0;
+}
+.videoEdit > .editorHead {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.videoEdit .editorHead button:disabled {
+  opacity: 0.38;
+}
+.veVideoTools {
+  background: var(--bar);
+  padding: 8px 16px;
+  display: grid;
+  gap: 6px;
+}
+.veVideoTools label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 60px minmax(0, 1fr) 84px;
+  gap: 8px;
+  font-size: 14px;
+}
+.veVideoTools output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.veVideoTools input[type="range"] {
+  width: 100%;
+  background-image: linear-gradient(#68696e, #68696e);
+  height: 36px;
+}
+.videoEdit:has(.coCrop) > :not(.collage) {
+  visibility: hidden;
+}
+.videoEdit .veStage {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.videoEdit .veStage > video,
+.videoEdit .veStage > .veStableSurface,
+.videoEdit .veStage > canvas,
+.videoEdit .veBeforeClip canvas,
+.veCompare {
+  width: min(100cqw, calc(100cqh * var(--ratio)));
+  height: min(100cqh, calc(100cqw / var(--ratio)));
+}
+.veTrim {
+  background: var(--bar);
+  padding-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.veFilm {
+  position: relative;
+  margin: 5px 14px;
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  touch-action: none;
+  background: #333;
+}
+.veFilm canvas,
+.veFilm i,
+.veFilm span,
+.veBounds {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+}
+.veFilm canvas {
+  width: 100%;
+}
+.veFilm i {
+  background: #000a;
+}
+.veFilm .veGap {
+  background: repeating-linear-gradient(120deg, #111 0 4px, #383838 4px 6px);
+}
+.veFilm span {
+  background: white;
+  width: 2px;
+  box-shadow: 0 0 3px #000;
+}
+.veBounds {
+  border-block: 2px solid #ffd254;
+}
+.videoEdit .veBounds button {
+  touch-action: none;
+  pointer-events: auto;
+  position: absolute;
+  top: -6px;
+  height: 44px;
+  width: 26px;
+  padding: 0;
+  background: transparent;
+  cursor: ew-resize;
+}
+.veBounds button:first-child {
+  right: calc(100% - 6px);
+}
+.veBounds button:last-child {
+  left: calc(100% - 6px);
+}
+.veBounds button:before {
+  content: "";
+  width: 14px;
+  height: 36px;
+  background: linear-gradient(#765c29, #765c29) center/2px 21px no-repeat
+    #ffd254;
+  border-radius: 4px;
+}
+.videoEdit > .busy {
+  z-index: 100;
+}
+.videoEdit .thumbGrip {
+  touch-action: none;
+}
+.videoEdit:has(.rangeTrack[data-adjusting]):not(:has(.veShade)) > :not(.veStage, .adjustPreview, .studioScope) {
+  visibility: hidden;
+}
+.videoEdit .rangeTrack[data-adjusting],
+.videoEdit:has(.rangeTrack[data-adjusting]) .coCropView {
+  visibility: visible;
+}
+.videoEdit > .adjustPreview {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 101;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: calc(env(safe-area-inset-top) + 20px);
+}
+.videoEdit .adjustPreview output {
+  background: #111c;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  color: white;
+}
+.videoEdit .veStage {
+  z-index: 0;
+  container-type: size;
+  overflow: hidden;
+  touch-action: none;
+}
+.videoEdit .veStage canvas {
+  cursor: pointer;
+  touch-action: none;
+}
+.videoEdit .veStage .curve {
+  position: absolute;
+  width: min(86cqw, 86cqh, 480px);
+  margin: 0;
+  max-width: none;
+  background-color: #08080929;
+  border: 1px solid #ffffff55;
+}
+.videoEdit .curveChannels {
+  flex: none;
+}
+.videoEdit .curveChannels button {
+  padding: 0;
+}
+.videoEdit .veTabs {
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  max-width: 680px;
+  align-self: center;
+  touch-action: pan-x;
+  background: var(--panel);
+  padding: 3px 6px calc(3px + env(safe-area-inset-bottom));
+  border-top: var(--line);
+  border-right: none;
+  gap: 3px;
+}
+.videoEdit .veTabs button {
+  min-width: 0;
+  width: auto;
+  height: 60px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bfc1c6;
+  border-radius: 8px;
+  font-size: 11px;
+  gap: 3px;
+  max-width: none;
+  flex: 0 0 calc((100% + 2px) / 6.44 - 2px);
+  white-space: nowrap;
+  padding: 5px 0 11px;
+}
+.videoEdit .veTabs button > svg { flex-shrink: 0; }
+.videoEdit .veTabs button[data-edited="true"]::after { bottom: 1px; }
+.videoEdit .veTabs button.selected {
+  background: #383838;
+  color: white;
+}
+.videoEdit .veTabs button:not([data-edited="true"])::after {
+  content: none;
+}
+.videoEdit .veTrim {
+  border-bottom: var(--line);
+}
+.videoEdit .veTitle.title {
+  border-bottom: var(--line);
+  padding: 6px 14px;
+  gap: 8px;
+  display: flex;
+  font-size: 15px;
+}
+.videoEdit .veTitle.title button.outline {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: #c4c6ca;
+  border-radius: 24px;
+  border: 1px solid #414247;
+  background: transparent;
+  font-size: 12px;
+  min-height: 32px;
+  padding: 5px 12px;
+}
+.videoEdit .veTitle.title button.resetSection {
+  min-height: 32px;
+  padding: 0;
+}
+.videoEdit .veTitle.title b {
+  font-weight: 600;
+}
+.videoEdit .vePanel:not(.veGrade, .veMix, :has(.curveChannels, .veVideoTools)) {
+  height: var(--sheet-space, 23dvh);
+}
+.videoEdit .vePanel .veControls {
+  min-height: 0;
+}
+.videoEdit .veTrimHint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  color: white;
+  background: #101114ba;
+  border: 1px solid #ffffff26;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+@media (max-height: 520px) {
+  .videoEdit .veTabs button {
+    min-width: 76px;
+    padding: 0;
+    height: 34px;
+  }
+  .videoEdit
+    .vePanel:not(.veGrade, .veMix, :has(.curveChannels, .veVideoTools)) {
+    height: 116px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vePanel .veControls {
+    animation: controlReveal 130ms ease-out;
+  }
+}
+.videoEdit {
+  /* Photo adjustment sheet, secondary tools (67px) and navigation (61px). */
+  --dock-content: min(334px, calc(var(--sheet-space, 23dvh) + 128px), 60dvh);
+  --dock-limit: calc(var(--dock-content) + env(safe-area-inset-bottom));
+}
+.veDock {
+  /* The preview becomes a stacking context while it slides toward the gallery. */
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  max-height: var(--dock-limit);
+  background: var(--panel);
+}
+.veDock .veTrim, .vePanel > :is(.gradeHead, .veTitle) { flex: none; }
+.videoEdit .coCropTools {
+  max-height: var(--dock-content);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.videoEdit .vePanel .veVideoTools, .videoEdit .vePanel .curveChannels {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.vePanel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+}
+.videoEdit .veStage .veZoom {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: #181818cc;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #ffffff30;
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .vePanel {
+    animation: revealPanel 230ms cubic-bezier(0.22, 0.8, 0.22, 1);
+  }
+}
+
+.veCompare {
+  --split: 50%;
+  touch-action: none;
+  cursor: ew-resize;
+  user-select: none;
+  position: absolute;
+  overflow: hidden;
+}
+.videoEdit .veStage > canvas, .videoEdit .veBeforeClip canvas {object-fit:fill}
+.veCompare[data-zoomed="true"] {
+  width: 100%;
+  height: 100%;
+}
+.veBeforeClip {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  pointer-events: none;
+}
+.veCompare input {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: none;
+  margin: 0;
+}
+html.keyboardNavigation .veCompare:has(input:focus-visible) {
+  outline: 2px solid #96bbff;
+  outline-offset: -3px;
+}
+.veBefore {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  background: #161616a6;
+  padding: 5px 12px;
+  border-radius: 12px;
+  pointer-events: none;
+}
+.videoEdit .vePanel:has(.curveChannels) {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.videoEdit .vePanel:has(.curveChannels) > * {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+}
+.videoEdit .curveChannels {
+  background: var(--panel);
+  padding: 8px 18px;
+}
+.videoEdit .gradeHead button.resetSection,
+.videoEdit .veTitle.title button.resetSection {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+}
+.videoEdit.veTurning
+  :is(.editorHead, .gradeHead, .zoneBar, .zoneDetails, .veControls .slider) {
+  visibility: hidden;
+}
+
+.videoEdit .veSwitch {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  z-index: 1000;
+}
+.videoEdit:has(> .veDock > .pb) .veTrim,
+.videoEdit:has(> .veDock > .pb) .editorActions {
+  display: none;
+}
+.veDock > .pb {
+  height: min(38.5dvh, var(--dock-limit));
+  flex: none;
+}
+.videoEdit .pbFoot {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.videoEdit .pbShade {
+  position: absolute;
+}
+@media (max-height: 520px) {
+  .veDock > .pb {
+    height: var(--dock-limit);
+  }
+}
+.swipeNeighbor[hidden] {
+  display: none;
+}
+.busy.mediaLoading {
+  background: #000;
+}
+
+.veStableSurface {
+  position: absolute;
+  pointer-events: none;
+}
+.veStableSurface canvas {
+  width: 100%;
+  height: 100%;
+}
+.videoEdit .veZoomPercent:not([hidden]) {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 3;
+  padding: 5px 10px;
+  border-radius: 16px;
+  background: #101114bd;
+  color: white;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.veTitle b,.nodeList .nodeName {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.videoEdit .veControls.nodeSheet {display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.nodeSheet > * {flex:none}
+.nodeSheet > div:not(.nodeList),.nodeList > div {display:flex;align-items:center;justify-content:space-between;gap:4px}
+
+.nodeHead span,.nodeName span {font-size:12px;font-variant-numeric:tabular-nums;color:#bfc1c6}
+.nodeHead span {padding:2px 8px;border-radius:12px;background:#ffffff12;margin-left:4px}
+.videoEdit .nodeSheet button,.videoEdit .nodeTools button {background:transparent;min-height:42px;padding:0 8px;gap:7px;font-size:12px}
+.nodeList {display:grid;gap:8px;min-height:0;grid-auto-rows:84px}
+.nodeSheet .nodeList > div {display:grid;grid-template-columns:42px minmax(0,1fr) 42px 42px;grid-template-rows:42px 36px;position:relative;border-radius:12px;border:1px solid transparent;background:#ffffff0a;gap:2px;padding:0 4px}
+.nodeSheet .nodeList > div[data-current=true] {background:#243853;border-color:#77adf5}
+.nodeList [data-muted=true] .nodeName {opacity:.55}
+.nodeList button:not(.nodeName) {width:42px;flex:none}
+.nodeSheet button svg,.nodeTools button svg,.nodeRename svg {width:18px;height:18px}
+.videoEdit .nodeList .nodeName {flex:1;min-width:0;text-align:left;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 6px;font-size:13px}
+.nodeName span {margin-right:12px;color:#98bdec}
+.videoEdit .nodeSheet .nodeGrip {touch-action:none;cursor:grab;color:#aeb4c0;user-select:none;-webkit-touch-callout:none}
+.nodeSheet .nodeList > div[data-lift] {background:#354761;border-color:#98bdec;z-index:2;box-shadow:0 3px 12px #0006}
+@media(prefers-reduced-motion:no-preference){
+  .nodeList[data-sorting] > div:not([data-lift]) {transition:transform .14s ease}
+}
+.nodeRename {display:flex;align-items:center;gap:8px;padding:0 12px;color:#bfc1c6;background:#0002;border:1px solid #fff2;border-radius:12px}
+.nodeRename input {font:inherit;font-size:16px;color:white;background:transparent;border:0;padding:9px 0;min-width:0;flex:1}
+.videoEdit .nodeActions button {background:#ffffff10;border-radius:12px;flex:1}
+.videoEdit .nodeActions button:first-child {color:#b8d6ff;background:#284163}
+.videoEdit .nodeActions button:last-child {color:#ff9393;flex:0 0 44px}
+.nodeSheet button:disabled {opacity:.32}
+.videoEdit .editorActions > .veHD {font-size:13px;font-weight:700;letter-spacing:.02em}
+.videoEdit .nodeHead .autoGrade {display:inline-flex;align-items:center;gap:5px;flex:none;padding-inline:10px;font-weight:600}
+
+.videoEdit .nodeSheet .cineLooks {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.videoEdit .cineLooks button {
+  background:#ffffff0e;border-radius:10px;justify-content:flex-start;
+  color:#eee;white-space:nowrap;font-size:clamp(11px,3vw,12px);padding:8px clamp(6px,2.5vw,12px);gap:8px;
+}
+.cineLooks i {width:22px;height:26px;border-radius:6px;flex:none}
+/* Keep the history toggle reachable above the outside-click backdrop. */
+.videoEdit .veSwitch.veWaiting {
+  background: transparent;
+  animation: veWait .12s .25s both;
+}
+@keyframes veWait { from { opacity:0 } to { opacity:1 } }
+.videoEdit[data-handoff] .vePanel { animation: none; }
+.videoEdit .veVolume .slider { margin: 0; }
+.videoEdit .veVolume { height:auto; padding-block:12px; }
+.videoEdit .veTitle .veMute { gap:5px; display:inline-flex; align-items:center; }
+.videoEdit .veMute[aria-pressed="true"] { background:#a5c8ff; color:#102746; }
+.videoEdit .vePanel:not(.veGrade, .veMix):has(.veVolume) {
+  height: auto;
+  max-height: var(--sheet-space, 23dvh);
+}
+.videoEdit .vePanel:not(.veGrade,.veMix):has(.studioTools) {height:auto;max-height:var(--sheet-space,23dvh)}
+.videoEdit .vePanel .studioTools {height:auto; padding-block:10px;background:var(--panel)}
+.studioRow {display:flex;gap:7px;align-items:center;overflow-x:auto;padding:4px 0}
+.studioRow button,.studioRow select {flex:none;background:#ffffff0b;border:1px solid #ffffff30;border-radius:12px;color:inherit;padding:7px 11px;font:inherit;font-size:13px;white-space:nowrap}
+.studioRow select {min-width:0;flex:1}
+.studioRow button[aria-pressed=true]{color:#b9d6ff;background:#488de33b;border-color:#a5c8ff}
+.videoEdit .studioScope {position:absolute;pointer-events:none;left:12px;top:calc(env(safe-area-inset-top) + 72px);width:min(43vw,240px,36dvh);height:auto;background:#0b0c11e8;border:1px solid #ffffff36;border-radius:8px;z-index:4}
+.veFilm canvas.veWave { top:auto;bottom:0;height:40%;width:100% }
+.studioRow a {color:#a5c8ff;font-size:14px;padding:6px}
+
+.videoEdit .veFilm { --cursor-x:var(--playhead,var(--position));height:clamp(44px,6.4dvh,58px); margin:4px 16px 4px 18px; }
+.videoEdit .veBounds button { height:calc(100% + 4px);top:-2px;min-height:0;border-radius:0 }
+.videoEdit .veBounds button:before {height:100%;width:16px}
+.videoEdit .veFilm[data-selected=true] .veBounds {border-color:#ffce08}
+.videoEdit .veFilm[data-selected=true] .veBounds button:before {
+  background:#ffce08 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 24'%3E%3Cpath d='M9 3 3 12 9 21' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/10px 20px no-repeat
+}
+.veFilm[data-selected=true] .veBounds button:last-child:before {transform:rotate(180deg)}
+.videoEdit .veFilm .keyBubble,.videoEdit .veFilm .veMarker {
+ position:absolute;transform:translateX(-50%);z-index:2;border:none;touch-action:manipulation
+}
+.videoEdit .veFilm .keyBubble {left:var(--cursor-x);bottom:calc(100% + 10px);background:#ffce08;color:#17171d;display:flex;align-items:center;flex-direction:column;gap:2px; font-size:12px;padding:7px 16px;border-radius:14px;box-shadow:0 2px 12px #0006}
+.videoEdit .veFilm .veMarker {top:12%;display:grid;place-items:center;min-height:0;height:76%;width:21px;padding:0;background:transparent}
+.veMarker:before {content:"";height:14px;width:14px;border:2px solid white;border-radius:4px;background:white;transform:scaleX(.67) rotate(45deg);box-shadow:0 0 3px #0009}
+.veMarker[aria-pressed=true]:before {background:#ffce08}
+.videoEdit .trimConfirm {display:flex;justify-content:space-between;padding:8px 18px calc(8px + env(safe-area-inset-bottom))}
+.videoEdit .trimConfirm button:last-child {background:#ffda47;color:#141414}
+.videoEdit .pbList .studioRow button,.videoEdit .scopeModes button {border-radius:20px;min-height:38px;font-size:13px;padding:6px 11px;background:#ffffff0c;border:1px solid #ffffff30}
+.videoEdit .scopeModes button[aria-pressed=true] {background:#488de33b;border-color:#a5c8ff}
+
+.videoEdit:has(.trimConfirm) > .editorHead {visibility:hidden}
+.videoEdit .studioRow.scopeModes {flex-wrap:wrap;justify-content:center}
+.videoEdit .pbList .studioRow {flex-wrap:wrap;justify-content:center}
+.videoEdit .pbList .studioRow select {min-width:105px;max-width:100%}
+.videoEdit .veFilm .veMarker {z-index:3}
+
+.videoEdit .veFilm .keyBubble:after {
+  content:"";position:absolute;left:50%;top:calc(100% - 1px);transform:translateX(-50%);
+  border:7px solid transparent;border-top:8px solid #ffce08
+}
+.veFilm > span {transform:translateX(-50%)}
+
+.videoEdit .veTitle.audioHead .veWaveToggle[aria-pressed=true] {background:#ffffff24;color:white}
+.videoEdit .veTitle.audioHead .veMute[aria-pressed=true] {background:#ffffff24;color:white}
+@media(max-width:420px){
+  .videoEdit .veTitle.audioHead {gap:5px;padding-inline:9px}
+  .videoEdit .veTitle.audioHead button.outline:not(.resetSection) {padding-inline:8px}
+}
+@media(max-width:354px){
+  .videoEdit .audioHead .veMute svg {display:none}
+  .videoEdit .veTitle.audioHead button.outline:not(.resetSection) {padding-inline:5px}
+}
+.videoEdit .matchTools {display:flex;gap:8px;padding:4px 0;justify-content:center;flex-wrap:wrap}
+.videoEdit .matchTools button {display:inline-flex;align-items:center;gap:6px;font:inherit;padding:6px 12px;border:1px solid #ffffff29;border-radius:10px}
+.videoEdit .matchTools button:last-child {background:#273854;color:#c4ddff}
+.nodeStrength {grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 10px;min-width:0}
+.nodeStrength .rangeTrack {flex:1;min-width:0;display:flex;align-items:center;height:36px}
+.nodeStrength input[type=range] {width:100%;margin:0}
+.nodeStrength output {width:42px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:#dce6f5}
+.videoEdit .gradeReference {position:absolute;touch-action:none;user-select:none;-webkit-touch-callout:none;z-index:5;width:min(36cqw,220px);background:#141417;border:1px solid #ffffff50;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #0005}
+.videoEdit .gradeReference :is(img,video) {display:block;width:100%;max-height:40cqh;object-fit:contain;position:static;opacity:1}
+.videoEdit .veStage .gradeReference button {display:grid;place-items:center;box-sizing:border-box;min-width:30px;min-height:30px;max-width:30px;max-height:30px;position:absolute;top:3px;right:3px;width:30px;height:30px;background:#111a;color:white;border-radius:50%;padding:0}
+.videoEdit .veStage .gradeReference button:first-of-type{right:auto;left:3px}
+.videoEdit .gradeReference input {width:95%;margin:6px 2.5%}
+.videoEdit .renderMonitor {position:absolute;bottom:10px;right:10px;z-index:5;padding:6px 9px;background:#101015cc;color:white;font:12px monospace;border-radius:7px;pointer-events:none}
+.videoEdit .effectTabs.toolSegments {display:flex;overflow-x:auto}
+.videoEdit .effectTabs.toolSegments button {flex:1 0 auto;padding-inline:9px}
+.photoRow .recoveryFlag{position:absolute;left:3px;top:26px;max-width:calc(100% - 6px);background:#493417ed;color:#ffe4ab;font-size:10px;padding:1px 4px;border-radius:5px;white-space:nowrap;pointer-events:none}
+
+.videoEdit .veStage .gradeReference :is(img,video){pointer-events:none;min-height:36px}
+.videoEdit .veTabs button[data-tool=match]{font-size:10px;white-space:nowrap;min-width:68px}
+.videoEdit .proColor {padding:0 14px 8px;display:grid;gap:9px;font-size:13px}
+.videoEdit .proColor label {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.videoEdit .proColor select,.videoEdit .proColor .proPick {background:#ffffff0d;border:1px solid #ffffff26;color:inherit;font:inherit;padding:6px 10px;border-radius:9px;min-height:35px}
+.proColor select option {background:#232427}
+.videoEdit .proColor .proPick {display:flex;align-items:center;justify-content:center;gap:8px}
+.proPickerRow .hslHex i {border-radius:50%;width:28px;height:28px;border:2px solid #fff9}
+.videoEdit .proPlot svg.proGraph {margin:3px 6px;width:calc(100% - 12px);height:104px;touch-action:none;overflow:visible;background:linear-gradient(90deg,#8f3535,#847430,#358346,#297979,#38498a,#763477,#8f3535);border-radius:6px}
+.proPoints {display:grid;grid-template-columns:repeat(8,1fr)}
+.videoEdit .proPlot .proPoints button {font-size:11px;padding:0;min-width:0;height:32px}
+.videoEdit .proPlot .proPoints button[aria-pressed=true],.videoEdit .proColor .proPick[aria-pressed=true]{background:#344761;color:#cce3ff;border-radius:7px}
+
+.videoEdit .proColor .effectTabs {margin:0}
+.videoEdit .proColor {padding:0;gap:7px}
+.videoEdit .proColor label {padding-inline:4px}
+
+.videoEdit .nodeSheet .nodeList > div {grid-template-columns:36px minmax(0,1fr) repeat(3,38px)}
+.videoEdit .nodeList button:not(.nodeName){width:100%;padding:0}
+.videoEdit .nodeName img {width:38px;height:30px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:8px}
+.videoEdit .nodeStrength input:disabled {flex:1;min-width:0;opacity:.45}
+.nodeTools,.nodeLibrary > div {display:flex;gap:6px;align-items:center}
+.videoEdit .nodeTools button,.videoEdit .nodeLibrary > div button:first-child {flex:1;min-width:0;background:#ffffff0c;border-radius:10px}
+.videoEdit .nodeTools button[aria-pressed=true]{background:#284163;color:#bddaff}
+.nodeLibrary > div {margin-top:5px}
+.nodeLibrary button span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.videoEdit .proPickerRow {display:flex;gap:10px;justify-content:center;align-items:center}
+.videoEdit .proColor .proPickerRow .proPick {width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:50%;flex:none}
+.videoEdit .proPickerRow .proPick:disabled {opacity:.45}
+.videoEdit .veStage .proGlass {
+  --lens: min(168px, 42vw, 32dvh);
+  position:absolute;
+  top:8px;
+  left:8px;
+  width:var(--lens);
+  height:var(--lens);
+  box-sizing:border-box;
+  pointer-events:none;
+  z-index:18;
+  overflow:hidden;
+  border:2px solid white;
+  border-radius:50%;
+  padding:5px;
+  background:#171719;
+  box-shadow:0 3px 12px #0009;
+}
+.videoEdit .veStage .proGlass canvas {
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+}
+.videoEdit .veSecondaryColor .veControls {padding:8px max(14px,calc(50% - 320px)) max(10px,env(safe-area-inset-bottom));height:auto;max-height:min(36dvh,310px);overflow-y:auto}
+.videoEdit .veSecondaryColor .proPlot {min-width:0}
+.videoEdit .veSecondaryColor .proGraph {display:block}
+.videoEdit .veSecondaryColor .proPoints button {width:100%}
+.videoEdit .colorActions .outline {align-self:stretch;align-items:center;justify-content:center}
+.videoEdit .colorActions .hslOpen {flex:none;padding:0 9px}
+.videoEdit .hslTarget {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #0009,inset 0 0 0 1px #0009;pointer-events:none;z-index:9}
+.videoEdit .hslTarget::after {content:"";position:absolute;inset:45%;border-radius:50%;background:white;box-shadow:0 0 0 1px #0009}
+.videoEdit .veStage:has(.proGlass:not([hidden])) .hslTarget {display:none}
+
+.videoEdit .hslSliders {display:grid;gap:7px}
+.videoEdit .hslSliders[inert] {opacity:.45}
+.videoEdit .vePanel.veHsl {height:var(--hsl-height);max-height:var(--dock-limit)}
+.videoEdit .veHsl .veControls {flex:1;max-height:none}
+.videoEdit .gradeHead .hslEye {width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center}
+.videoEdit .gradeHead .hslEye[aria-pressed=true] {color:#ff87af}
+.videoEdit .gradeHead .hslEye:disabled {opacity:.45}
+.videoEdit .hslHex input {width:9ch;min-width:0;padding:6px 9px;background:#ffffff0d;border:1px solid #ffffff30;border-radius:9px;font:16px monospace;color:inherit}
+.videoEdit .coCropTools {overflow:visible;max-height:none;overscroll-behavior-x:none;box-sizing:border-box;max-width:100%}
+.videoEdit .coCropTools .cropActions {
+  position:absolute;
+  inset:auto 0 100%;
+  margin:0;
+  padding:10px;
+  background:transparent;
+  z-index:4;
+  box-sizing:border-box;
+}
+.videoEdit .coCropTools:has(.upright) {overflow-y:auto;max-height:var(--dock-content)}
+.videoEdit .coCropTools .cropButtons {overflow-x:hidden}
+.videoEdit .vePanel.veHsl .veControls,
+.videoEdit .vePanel .veControls:has(.hslOpen) {animation:none}
+.veShade .exportPerf {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.macReceiver { display:grid; min-height:100dvh; place-items:center; padding:20px; background:#101113; color:#eee }
+.macReceiver > div { max-width:470px; text-align:center; padding:32px; border-radius:20px; background:var(--panel); }
+.macReceiver h1 {font-size:21px; margin:14px 0}
+.macReceiver p,.veShade .macLink p {font-size:14px; color:#c4c6cc; line-height:1.55}
+.macReceiver strong {display:block; font:600 clamp(18px,4vw,26px) monospace; user-select:text; margin:24px 0; color:#aaceff}
+.macReceiver button,.macLink button {border-radius:22px; background:#38393e; padding:10px 18px; font:inherit; color:white; margin-top:12px}
+.macLink {padding:12px 0; border-top:1px solid #ffffff20}
+.macLink input {display:block; width:100%; box-sizing:border-box; font:16px monospace; border:1px solid #ffffff30; padding:12px; background:#141416; border-radius:10px; color:white}
+.macLink button:disabled {opacity:.45}
+
+.videoEdit .matchModes {
+  position:relative; scrollbar-width:none; overscroll-behavior-x:contain; touch-action:pan-x pan-y;
+}
+.videoEdit .matchSections {margin:8px 0;overflow-x:auto;scrollbar-width:none}
+.videoEdit .matchSections button {white-space:nowrap;min-width:max-content}
+.videoEdit :is(.matchModes,.matchSections) button:focus-visible {outline:2px solid #a5c8ff;outline-offset:-3px}
+@media (max-width:380px) {
+  .videoEdit .matchSections button {padding-inline:4px;gap:4px}
+}
+.videoEdit .videoMatchActions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:13px}
+.videoEdit .videoMatchActions button{font:inherit;color:inherit;border:1px solid #ffffff29;border-radius:18px;background:#ffffff08;padding:6px 12px}
+.videoEdit .matchClipRow{display:flex;gap:6px;overflow-x:auto;width:100%;padding:3px}
+.videoEdit .matchClipRow button{padding:2px;border-radius:8px;flex:none}
+.videoEdit .matchClipRow button[aria-pressed=true]{border-color:#91caff;background:#417dc2}
+.videoEdit .matchClipRow img{display:block;width:62px;height:48px;object-fit:cover;border-radius:5px}
+dialog.matchPicker[open]{position:fixed;inset:0;margin:auto;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#101113;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.matchPicker header{display:flex;align-items:center;gap:10px;width:90%;padding:12px 0}
+.matchPicker button{margin-left:auto;color:inherit;background:#303136;border-radius:22px;padding:7px 15px;font:inherit;border:0}
+.matchPicker canvas:first-of-type{max-width:100%;max-height:72dvh;touch-action:none}
+.matchPicker canvas:last-of-type{position:absolute;top:12%;left:12px;width:112px;border-radius:50%;pointer-events:none;border:2px solid white}
+.matchPicker i,.videoMatchActions i{display:inline-block;width:20px;height:20px;border-radius:50%;border:1px solid #ffffff55}
+.videoMatchActions .pairRow{display:flex;width:100%;align-items:center;gap:7px}
+.videoMatchActions .pairRow input{flex:1;min-width:60px;accent-color:#90bef6}
+.videoMatchActions details{width:100%;padding:6px;color:#ccc}
+.videoMatchActions summary{color:#bcdaff;cursor:pointer}
+.videoMatchActions button svg{width:16px;height:16px;vertical-align:middle}

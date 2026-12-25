@@ -1,0 +1,31 @@
+export const presets: any = {
+  "Alpine Film": {
+    temp: 12,
+    contrast: 18,
+    shadow: 25,
+    high: -25,
+    vib: 26,
+    grain: 16,
+    grade0: 195,
+    grade1: 13,
+  },
+  "Golden Hour": {
+    temp: 34,
+    tint: 6,
+    high: -22,
+    shadow: 15,
+    vib: 26,
+    grade6: 38,
+    grade7: 20,
+  },
+  Nordic: { temp: -20, sat: -28, contrast: 24, black: 15 },
+  "Teal & Orange": {
+    grade0: 181,
+    grade1: 38,
+    grade6: 28,
+    grade7: 45,
+    contrast: 21,
+  },
+  "Soft Fade": { black: 36, contrast: -22, temp: 12, glow: 20 },
+  Noir: { mono: 1, contrast: 35, grain: 28, vignette: -28 },
+};

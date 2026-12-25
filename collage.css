@@ -1,0 +1,478 @@
+.galleryUtilities button.coLaunch,
+.collage .coPrimary {
+  background: #3678db;
+  color: white;
+  border-radius: 24px;
+  font-weight: 600;
+  height: 36px;
+  padding: 0 14px;
+  gap: 6px;
+}
+.galleryUtilities button.coLaunch svg,
+.collage button svg {
+  width: 18px;
+  height: 18px;
+}
+.collage[open] {
+  margin: 0;
+  border: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  display: flex;
+  flex-direction: column;
+  background: #101113;
+  color: white;
+  overflow: hidden;
+  font: inherit;
+}
+.collage::backdrop {
+  background: #101113;
+}
+.collage button {
+  color: #c3c6cf;
+  min-height: 36px;
+}
+.collage button[aria-pressed="true"] {
+  color: #87bbff;
+  background: #203554;
+}
+.collage button:disabled {
+  opacity: 0.43;
+}
+.collage button:focus:not(:focus-visible) {
+  outline: none;
+}
+.collage [role="alert"] {
+  color: #ffa797;
+  text-align: center;
+}
+.coTop,
+.coRow,
+.coTabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  flex: none;
+}
+.coTop {
+  justify-content: space-between;
+  min-height: 56px;
+}
+.coTop .coHeading {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 17px;
+}
+.coRow {
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+.coRow > * {
+  flex: none;
+}
+.coLayouts {
+  display: grid;
+  align-content: start;
+  overflow: auto;
+  flex: 1;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 3px;
+}
+.coGrid button,
+.coTray .coRow button,
+.coSettings button:has(img) {
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  aspect-ratio: 1;
+}
+.coGrid img,
+.coRow img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.coGrid b,
+.coTray .coRow svg {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  color: white;
+  background: #347df0;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+.coGrid [aria-pressed="true"] img,
+.coSettings [aria-pressed="true"] img {
+  opacity: 0.66;
+}
+.coSettings button[aria-pressed="true"] {
+  outline: 2px solid #579bff;
+  outline-offset: -2px;
+}
+.coGrid button.coEmpty {
+  grid-column: 1/-1;
+  aspect-ratio: auto;
+  margin: 15vh auto;
+  background: #232c3c;
+  padding: 16px;
+  border-radius: 24px;
+}
+.coPanel,
+.coTray {
+  background: #1c1d20;
+  border-top: var(--line);
+  padding-bottom: 6px;
+}
+.coTray .coRow button,
+.coSettings button:has(img) {
+  width: 60px;
+  border-radius: 9px;
+}
+.coTray .coRow svg {
+  background: #111b;
+}
+.coStage {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  background: #09090a;
+}
+.coStage canvas {
+  max-width: 98cqw;
+  max-height: 96cqh;
+  touch-action: none;
+}
+.coPanel {
+  display: flex;
+  flex-direction: column;
+  height: min(42dvh, 380px);
+
+}
+.coPanel > div {
+  width: min(100%, 760px);
+  margin-inline: auto;
+}
+.coLayouts {
+  grid-template-columns: repeat(5, 1fr);
+  padding: 4px 10px 16px;
+  gap: 6px;
+}
+.coLayouts button {
+  height: clamp(54px, 16vw, 82px);
+  padding: 6px;
+}
+.collage .coLayouts button svg {
+  width: 100%;
+  height: 100%;
+}
+.coTabs {
+  justify-content: space-evenly;
+  border-top: var(--line);
+}
+.coTabs button {
+  border-radius: 24px;
+  padding-inline: 14px;
+}
+.coSettings {
+  flex: 1;
+  overflow: auto;
+  padding: 8px;
+}
+.coGrid {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-touch-callout:none}
+.coGrid .photoRow button {min-height:0;height:auto}
+.coGrid .photoRow img {object-fit:cover}
+.coTray .coRow button {aspect-ratio:4/5;height:75px}
+.coTop.galleryUtilities {justify-content:space-between}
+.coTray .coRow {height:91px;overflow-y:hidden}
+.coGrid {overflow-x:hidden;touch-action:pan-y}
+.coGrid .coEmpty {display:flex}
+.coTray {flex:none; min-width:0}
+.collage .coClear, .collage button.coClear[aria-pressed="true"] {
+  background: repeating-conic-gradient(#6b6c72 0 25%,#b8bac2 0 50%) 0 0 / 16px 16px;
+}
+.collage .coColors button.coClear {border-radius:50%; padding:0}
+@media (max-height: 500px) {
+  .coPanel {
+    height: 48dvh;
+  }
+  .coTabs,
+  .coPanel > .coRow {
+    padding-block: 1px;
+  }
+}
+
+
+.coPanel { height: calc(var(--sheet-space, 23dvh) + 106px); }
+.collage { --co-tabs-height:62px; }
+.coPanel.coCollapsed { height: var(--co-tabs-height); justify-content:flex-end; }
+.coStage {overflow:hidden}
+.coPanel .coBorders .coSettings {width:min(100%,540px);margin:auto;text-align:center}
+.coBorders .coRow,.coBorders .beautyColors {justify-content:safe center}
+.coBorders .coRow {padding:0}
+.coBorders .beautyColors {flex:none}
+.collage .coBorders .coSettings .coRow button {width:48px;height:48px;background:#ffffff0d}
+.collage .coBorders .coSettings .coRow button[aria-pressed=true] {box-shadow:inset 0 0 0 2px #88b6ff;color:#88b6ff}
+.collage .coBorders .coRow svg {width:26px;height:26px}
+.coPanel:has(.coTools[data-compact]) {height:auto;max-height:54dvh}
+/* Keep both toolbars anchored while the sheet shrinks to its content. */
+.coTools[data-compact],.coTools[data-compact] .coSettings {flex:1 1 auto}
+.coTools[data-compact] .coSettings {padding:8px 12px}
+.coBorders .coActions {flex:none}
+.coCropTools {position:relative;background:var(--panel);padding:0 10px}
+.coCropTools .cropActions {margin:0;position:relative}
+.coCropTools .cropButtons {gap:3px}
+.coCropTools .cropButtons button {min-width:42px;padding-inline:1px;white-space:nowrap}
+.coCropView canvas {max-width:100%;max-height:100%;object-fit:contain}
+.coCropView:has(.cropSurface,.expandStage) canvas {max-width:none;max-height:none}
+.coCropTools .cropEnd {margin:0;padding:4px 0}
+.coCropTools .cropBody:has(.upright) {height:min(30dvh,320px);display:flex;flex-direction:column;overflow:hidden}
+.coCropTools .cropBody .slider {margin:0 12px 10px}
+.coNotice {position:absolute;top:10px;padding:6px 12px;border-radius:15px;background:#000b;font-size:13px}
+.collage .coCropTools .upright svg {width:43px;height:43px}
+.collage .coCropTools .shapeTabs button {background:transparent}
+.collage:has(.coCrop) > :is(.coTop,.coStage,.coPanel) {visibility:hidden}
+.coPanel {background:var(--panel);padding:0}
+.coPanel > .coTitle,.coPanel > .coTabs {width:100%;display:flex;align-items:center;background:var(--panel);touch-action:none;flex:none}
+.coTitle {height:45px;padding:0 14px;gap:8px;border-bottom:var(--line)}
+.coTitle span {margin-right:auto;font-size:15px;font-weight:600}
+.collage .coTitle button {height:33px;min-height:0;border-radius:24px;border:1px solid #45464a;padding:0 13px;font-size:12px}
+.collage .coTitle button[aria-label] {width:33px;padding:0}
+.coTabs {height:var(--co-tabs-height);padding:3px 4px 10px}
+.collage .coTabs button {height:48px;min-width:67px;border-radius:8px;flex-direction:column;gap:3px;font-size:11px}
+.collage .coTabs button svg {width:22px;height:22px}
+.collage .coTabs button[aria-pressed=true] {background:#393939;color:white}
+
+.coLayouts {overscroll-behavior:contain;overflow-anchor:none}
+.coLayouts button {contain:layout paint;content-visibility:auto}
+.coCrop .coCropTools .cropButtons {grid-template-columns:repeat(5,minmax(0,1fr))}
+.coCrop .coCropTools .cropButtons button:nth-child(2) {margin:0;box-shadow:none}
+.coCropTools .upright {background:var(--panel);flex:none}
+.coCropTools .cropActions,.coCropTools .shapeTabs {background:var(--panel)}
+.coCrop .coCropTools .cropActions button {background:#303033;border-radius:50%;width:36px;height:36px;flex-basis:36px;padding:7px}
+.coViewport {overflow:hidden;flex:1;min-height:0}
+.coTrack {position:relative;height:100%}
+.coTrack .coLayouts {position:absolute;top:0;width:100%;height:100%}
+.coTools {display:flex;flex-direction:column;min-height:0;flex:1}
+.coTools .coSettings {padding:12px 16px;overscroll-behavior:contain}
+.coTools .slider {text-align:left;margin-bottom:4px}
+.coActions {display:flex;align-items:center;justify-content:space-evenly;border-top:var(--line);background:var(--panel);padding:3px 2px;flex:none}
+.collage .coActions button {flex-direction:column;gap:3px;min-width:46px;height:54px;padding:2px 6px;font-size:11px;border-radius:8px;position:relative;white-space:nowrap}
+.collage .coActions button[aria-pressed=true] {background:#393939;color:white}
+.coTabs button {position:relative}
+.coActions button[data-edited="true"]::after {bottom:-3px}
+.collage .coActions svg {width:21px;height:21px}
+.coSettings { overflow-y: auto; min-height: 0; }
+.coCrop {position:absolute; inset:0; background:#101113; z-index:10;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.coCropView {position:relative;flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.coCropView canvas {flex:none;max-width:none;max-height:none}
+.collage .coSettings .coRow button {padding-inline:10px;border-radius:10px}
+.coGhost:not([hidden]) {
+  position: fixed; top: 0; left: 0; z-index: 5; pointer-events: none;
+  width: 92px; height: 108px; object-fit: cover; opacity: .8;
+  border: 2px solid white; border-radius: 10px; box-shadow: 0 4px 18px #0006;
+}
+.collage .coTop .coPreview {
+  width:44px;height:44px;padding:0;border-radius:50%;color:white;
+}
+.collage .coTop .historyToggle {margin-left:auto}
+.collage .coTop .coPreview svg {width:22px;height:22px}
+.coPanel > .coRow {touch-action:pan-x;overscroll-behavior-x:contain}
+.collage[open],.coCrop {background:var(--panel)}
+.collage .coTop:not(.galleryUtilities),.coCropView {background:#09090a}
+.coCropTools .cropShapeSliders {overflow-y:auto;min-height:0;overscroll-behavior:contain;flex:1}
+.coCropTools .cropActions[hidden] {display:none}
+.coCrop .coCropTools .cropEnd {background:var(--panel);border-top:var(--line)}
+.coCropTools .cropBody:has(.upright) {padding:0}
+.coCropTools .cropShapeSliders .slider {margin-inline:8px}
+.coCropTools .upright button {flex:none;min-height:62px}
+.coCropView:not(:has(.cropSurface)) canvas {width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+@media(max-height:500px){
+ .coCropTools .cropBody:has(.upright){height:39dvh;max-height:39dvh}
+ .coCropTools .upright {padding:0}
+}
+.collage .coBorders .lipPicker {background:transparent;margin:0}
+.coPanel {position:relative;overflow:hidden}
+.coPanel[data-overlay] {
+  max-height:var(--collage-panel-space);
+  background-color:#191919e4;
+}
+.coPanel[data-overlay] .coTitle {background:#1c1d20ee}
+@media (prefers-reduced-motion:no-preference) {
+  .coPanel,.coPanel .coTitle {transition:background-color 260ms cubic-bezier(.22,.7,.25,1)}
+}
+.coTools[data-compact] .slider {margin:0}
+/* Preserve canvas coordinates and pointer capture throughout a drag. */
+.collage:has(> .coStage[data-moving]) > .coTop {
+  visibility:hidden;
+}
+.collage .coTabs button {min-width:0;flex:1;max-width:85px}
+.coExtras {padding:8px 14px 18px;flex:1;overscroll-behavior:contain}
+.coExtras textarea {box-sizing:border-box;width:100%;font:inherit;font-size:16px;color:white;background:#303034;border:1px solid #555;border-radius:8px;padding:6px}
+.coAdd,.coLayer {display:flex;align-items:center;gap:6px;padding:4px 0;overflow-x:auto}
+.collage .coExtras button:not(:where(.beautyColors *, .lipPicker *)) {background:#333438;border-radius:8px;min-height:38px;flex:none;padding:5px 10px;gap:5px;white-space:nowrap}
+.collage .coExtras button[aria-pressed=true]:not(:where(.beautyColors *, .lipPicker *)){background:#304c72;color:white}
+.coLayer img {height:34px;width:34px;object-fit:contain}
+.collage .coLayer button:first-child {flex:1;justify-content:flex-start;min-width:0}
+.coLayer span {overflow:hidden;text-overflow:ellipsis}
+.coLayer button:disabled {opacity:.3}
+.coAdd input[type=color]{width:40px;height:36px;flex:none}
+.coShade {position:absolute;inset:0;z-index:90;background:#0009;display:grid;place-items:center}
+.coShade>div{background:#242529;padding:20px;width:min(86%,326px);border-radius:20px;display:grid;gap:10px;text-align:center}
+.collage .coShade button{background:#37383c;border-radius:12px;min-height:45px;color:white}
+.collage .coShade button:first-of-type,.collage .coIcon[aria-pressed=true]{background:#366ecc}
+.coSaved{position:absolute;top:14%;left:50%;transform:translateX(-50%);padding:10px 18px;background:#202125ef;border-radius:22px;z-index:8;white-space:nowrap;pointer-events:none}
+.collage .coIcon{width:36px;height:40px;border-radius:20px}
+.coPanel:has(.coTextTools){height:auto;max-height:var(--collage-panel-space)}
+.coPanel .coLayerTools{flex:0 1 auto}
+.coLayerTools .coTextTools{flex:1 1 auto}
+.coPanel[data-text=open]:has(.coTextActions){height:var(--collage-panel-space)}
+.collage[data-keyboard] .coPanel[data-text=open]:has(textarea:focus){height:auto}
+.coLayer .coGrip{touch-action:none;cursor:grab}
+.coLayer.dragLayer{position:relative;z-index:2;background:#252931;box-shadow:0 4px 18px #0007}
+.coTextTools .coFormat button{flex:1;min-width:36px;padding-inline:5px;font-size:13px}
+.coTextTools .coFormat{background:var(--panel);border-radius:9px}
+.coTextTools .beautyColors{flex:none;margin:5px 0}
+.coFontGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.coFontGrid button{flex-direction:column;font-size:11px;min-width:0}
+.coFontGrid span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:18px}
+.coSamples{flex-wrap:wrap}
+.coTextTools textarea{display:block;min-height:40px}
+.photoRow .draftBadge,.photoRow .mediaBadge{position:absolute;top:3px;left:3px;background:#183056ed;color:white;font-size:10px;border-radius:6px;display:flex;align-items:center;gap:3px;padding:2px 4px;pointer-events:none}
+.cutMask[open]{margin:0;border:none;width:100%;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:#1c1d20;color:white;display:flex;flex-direction:column;font:inherit}
+.cutMask .cutView{flex:1;min-height:0;justify-content:center;background:#09090a;container-type:size}
+.cutMask canvas.coClear{max-width:100cqw;max-height:100cqh;touch-action:none;background:repeating-conic-gradient(#45464a 0 25%,#303034 0 50%) 0 0/24px 24px}
+.cutMask button:disabled{opacity:.35}
+.photoRow .draftBadge svg,.photoRow .mediaBadge svg{position:static;filter:none}
+.cutMask .cutView canvas.coClear{width:min(100cqw,calc(100cqh * var(--cut-aspect)));height:auto}
+.coTextTools .coAdd:not(.coFormat){justify-content:safe center}
+.collage[data-keyboard] .coPanel:has(.coTextTools textarea:focus){max-height:none;height:auto;margin-top:0}
+.collage[data-keyboard] .coTextTools:has(textarea:focus)>:not(textarea),.collage[data-keyboard] .coPanel:has(.coTextTools textarea:focus) :is(.coTextActions,.coTabs){display:none}
+.coStage:has(.coHandleArea)>*{grid-area:1/1}
+.coHandleArea{position:relative;pointer-events:none}
+.coTextBox{position:absolute;min-width:40px;min-height:40px;outline:1px solid #719fff}
+.collage .coTextBox button{pointer-events:auto;position:absolute;width:34px;height:34px;background:#1c1d20;color:white;border:1px solid #719fff;border-radius:50%;padding:0;box-shadow:0 2px 6px #0005}
+.coTextBox button:first-child{bottom:-17px;left:-17px}
+.coTextBox button:nth-child(2){top:-17px;right:-17px}
+.coTextBox .coResizeText{bottom:-17px;right:-17px;touch-action:none;cursor:nwse-resize}
+.cutMask .cutView,.cutMask .cutTop{display:flex;align-items:center;padding:10px}
+.cutMask .cutView{position:relative;overflow:hidden;touch-action:none}
+.cutMask .cutTop{justify-content:space-between;background:#09090a}
+.cutMask .cutTop button{min-width:40px;height:38px;border-radius:22px}
+.cutMask .cutGlass{position:absolute;top:8px;left:8px;width:min(168px,40vw);border:2px solid white;border-radius:50%;pointer-events:none}
+.cutMask .brushHeader{display:flex;align-items:center;padding:6px;gap:3px;flex:none;background:var(--panel)}
+.cutMask .brushHeader .focusActions{gap:1px}
+.cutMask .brushHeader .focusActions button{width:clamp(26px,8vw,36px);padding:0}
+.cutMask .brushHeader .finishSecondary{display:flex;border-radius:24px;padding:0 9px;white-space:nowrap}
+.cutMask .focusTools{display:block;padding:10px 18px 16px}
+.cutMask .focusTools .slider{margin:0}
+@media(max-width:359px){
+  .collage .coTitle:has(button:nth-of-type(4)){gap:4px;padding-inline:7px}
+}
+.collage .coHistory{pointer-events:auto}
+.coHistory .historyPanel{right:min(44vw,180px);width:146px}
+.collage .coTextTools textarea{height:40px;line-height:26px;resize:none;overflow:auto;white-space:pre}
+.collage[data-keyboard] .coPanel:has(textarea:focus){flex:none}
+.coTrash {
+  position:absolute;bottom:calc(var(--co-tabs-height) + 36px + env(safe-area-inset-bottom,0px));left:50%;
+  transform:translateX(-50%);pointer-events:none;z-index:15;opacity:0;
+  display:grid;justify-items:center;gap:14px;color:white;text-shadow:0 1px 4px #000;
+}
+.coTrash[data-show]{opacity:1}
+.coTrash::before{content:"ลากเพื่อลบ"}
+.coTrash[data-show=drop]::before{content:"ปล่อยเพื่อลบ"}
+.coTrash i{display:grid;place-items:center;width:46px;height:46px;border:2px solid white;border-radius:50%;background:#15151899}
+.coTrash[data-show=drop] i{transform:scale(1.32);background:#cc343a}
+@media(prefers-reduced-motion:no-preference){.coTrash{transition:opacity .13s}.coTrash i{transition:transform .15s,background-color .15s}}
+@media(max-width:760px){
+  .collage .coTabs button{height:42px}
+  .coPanel > .coTabs{height:var(--co-tabs-height);padding:3px 4px 12px}
+  .collage{--co-tabs-height:57px}
+  .coPanel:not(.coCollapsed,.coPanel:has(.coTools[data-compact]),.coPanel:has(.coTextTools)){height:calc(var(--sheet-space,23dvh) + 101px)}
+}
+.coPickerActions{display:contents}
+.collage .coTop.editorHead{padding-inline:clamp(10px,4vw,20px)}
+.collage .coTop .editorActions{background:#2228;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.collage .coTop .editorActions > button{
+  width:var(--action);height:44px;padding:0;background:transparent;color:white;border-radius:50%;
+}
+.collage .coTop .editorActions > button svg{width:21px;height:21px;stroke-width:2.5}
+/* Float text tools above the canvas so typing and folding never resize the photo. */
+.collage[open]{
+  --collage-panel-space:min(54dvh,calc(var(--sheet-space,23dvh) + 106px));
+}
+@media(max-width:760px){
+  .collage[open]{--collage-panel-space:min(54dvh,calc(var(--sheet-space,23dvh) + 101px))}
+}
+/* Reserve one preview size across tools, even when the controls are compact. */
+.collage .coStage:has(+ .coPanel[data-overlay]:not([data-text=hidden],[data-text=folded])){
+  margin-bottom:var(--collage-panel-space);
+}
+.collage .coPanel[data-overlay]:not([data-text=folded]){
+  position:absolute;inset:auto 0 env(safe-area-inset-bottom,0px);margin:0;
+}
+.collage[data-keyboard] .coPanel[data-text]{bottom:var(--keyboard-gap)}
+.collage .coPanel[data-text=folded] :is(.coTextTools,.coTextActions){display:none}
+.collage:has(> .coStage[data-moving]) > .coPanel{z-index:17;pointer-events:none}
+.collage > .coFloatingText{position:absolute;inset:0;width:100%;height:100%;z-index:16;pointer-events:none}
+
+.collage[data-floating-tabs] > .coStage,
+.collage > .coStage:has(+ .coPanel[data-text=hidden]){
+  position:absolute;inset:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+}
+.collage[data-floating-tabs] > .coTop,
+.collage:has(> .coPanel[data-text=hidden]) > .coTop{
+  position:relative;z-index:2;background:transparent;pointer-events:auto;
+}
+
+.collage[data-floating-tabs] > .coPanel{
+  position:absolute;inset:auto 0 env(safe-area-inset-bottom,0px);margin:0;
+}
+.collage[open][data-preview]{background:#09090a}
+.collage[data-preview] > .coPanel,
+.collage[data-preview] > .coTop .editorActions button:not(.coPreview,.coPlayback,.coHD){visibility:hidden;pointer-events:none}
+.collage[data-preview] > .coTop{position:relative;z-index:2}
+.collage[data-preview] .coTop .editorActions{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.collage[data-preview] .coTop .editorActions :is(.coPreview,.coPlayback,.coHD){background:#222b;box-shadow:inset 0 0 2px #ffffff55}
+.collage[data-preview] > .coStage{overflow:visible}
+.coMovie{position:absolute;bottom:3px;right:3px;padding:2px 5px;border-radius:6px;background:#111b;color:white;font-size:11px}
+.collage .coShade .exportInfo button[aria-pressed=false]{background:transparent}
+.collage .coShade .exportInfo button[aria-pressed=true]{background:#366ecc}
+.collage .coShade>div{max-height:90dvh;overflow:auto;overflow-wrap:anywhere}.collage .coShade>div>*{min-width:0}
+
+.collage .coResolution {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.collage .coResolution select {font:inherit;background:var(--panel);border-radius:10px;color:white;min-height:44px;max-width:64%}
+
+.collage .coTop .editorActions:has(.coHD){--action:min(12vw,48px)}
+.collage .coTop .editorActions > button.coHD{font-size:13px;font-weight:700;color:#ccc}
+.collage .coTop .editorActions > button.coHD[aria-pressed=true]{color:#83c5ff;background:#23518b88}
+.collage dialog.coOptions{margin:auto;position:fixed;inset:0;width:min(94vw,430px);max-height:76dvh;overflow:auto;border:1px solid #44454a;background:#1c1d20;color:#eee;border-radius:20px;padding:0 16px 16px;font:inherit;overscroll-behavior:contain}
+.coOptions::backdrop{background:#0009}
+.coOptions :is(header,form,label,div){display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.coOptions header{position:sticky;top:0;background:#1c1d20;padding:10px 0;z-index:1}
+.coOptions header>*:first-child,.coOptions header>*:last-child{width:80px}
+.coOptions header button:last-child,.coOptions form button{color:#a9caff}
+.coOptions article,.coOptions form,.coOptions>div{margin-top:10px;padding-top:10px;border-top:1px solid #414247}
+.coOptions label,.coOptions small{font-size:13px;margin:5px 0}
+.coOptions small{color:#bdbfc6}
+.coOptions b,.coOptions>div button:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coOptions input:not([type=checkbox],[type=radio]){width:100%;min-width:0;background:#303135;color:white;font:inherit;font-size:16px;padding:8px;border:0;border-radius:8px}
+.coOptions input:is([type=radio],[type=checkbox]){width:18px;height:18px;accent-color:#89b6ff}
+.collage .coOptions button{min-height:40px;font-size:13px}
+.collage .coOptions small{position:static;display:block;background:none;transform:none;padding:0;opacity:1;visibility:visible}
+.coOptions input:focus{outline:none}
+.coOptions:not([data-keyboard]) button:focus{outline:none}
+.coOptions[data-keyboard] button:focus-visible{outline:2px solid #a9caff}
+.coOptions[data-keyboard] input:focus-visible{outline:2px solid #a9caff}
