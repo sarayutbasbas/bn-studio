@@ -712,7 +712,7 @@ async function convert(
       gpuScale.draw(
         frame,
         stabilize && motion ? motionAt(motion.path, t, motion.power) : identity,
-        true,
+        motion?.options?.fill ?? true,
       );
       return scaleCanvas!;
     }
@@ -725,7 +725,7 @@ async function convert(
       const staged = () => {
         const ctx = resizeContext || pipe!.context;
         if (motion)
-          paint(ctx, sample, motionAt(motion.path, t, motion.power), true);
+          paint(ctx, sample, motionAt(motion.path, t, motion.power), motion.options?.fill ?? true);
         else sample.draw(ctx, 0, 0, width, height);
         if (plainColor) return ctx.canvas;
         if (stagedFusion) {
@@ -906,7 +906,7 @@ async function convert(
                 ctx,
                 sample,
                 motionAt(motion.path, sample.timestamp, motion.power),
-                true,
+                motion.options?.fill ?? true,
               );
               if (plainColor) return ctx.canvas;
               pipe!.render(noMotion, sample.timestamp, true, sample);

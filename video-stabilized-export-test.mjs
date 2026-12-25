@@ -8,7 +8,7 @@ const browser = await (process.env.WK
   : chromium.launch({ channel: "chrome" }));
 try {
   const p = await browser.newPage({ userAgent: "iPhone" });
-  await p.goto("http://127.0.0.1:5197");
+  await p.goto(process.env.STUDIO_URL || "http://127.0.0.1:5197");
   await p.evaluate(() =>
     document.body.insertAdjacentHTML(
       "beforeend",
@@ -63,15 +63,23 @@ try {
             };
           if (mode.startsWith("real")) {
             const { analyzeMotion } = await import("/videoCompatibility.ts");
-            window.testPath ??= await analyzeMotion(
+            const custom = mode === "realCustom";
+            const options = custom ? {
+              ...(await import("/stabilization/settings.js")).advancedDefaults,
+              radius:1.25, readout:24, zoom:125, subjectLock:true, fill:false,
+            } : undefined;
+            const key = custom ? "customPath" : "testPath";
+            window[key] ??= await analyzeMotion(
               f,
               10.01,
               undefined,
               AbortSignal.timeout(90000),
               () => {},
+              custom ? 3 : undefined, options,
             );
-            if (!window.testPath.length) throw Error("No motion samples");
-            g.stabilization.path = window.testPath;
+            if (!window[key].length) throw Error("No motion samples");
+            g.stabilization.path = window[key];
+            g.stabilization.options = options;
           }
           const { dimensions } = await import("/videoGrade.ts");
           const { autoMbps } = await import("/exportProfiles.ts");

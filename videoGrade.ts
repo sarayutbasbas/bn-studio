@@ -25,7 +25,7 @@ export type Grade = ColorNode & {
     end: number;
     ranges?: { from: number; to: number }[];
   };
-  stabilization?: { path: number[][]; power: number; profile?: number };
+  stabilization?: { path: number[][]; power: number; profile?: number; options?: import("./MotionSettings").MotionOptions };
   crop?: Record<string, any>;
 };
 // Match the preview and encoded sample amplitudes, with finer control near silence.
@@ -359,7 +359,7 @@ export function pipeline(
         playback.canvas.width = w;
         playback.canvas.height = h;
       }
-      if (m?.power) paint(playback, frame, sample(m.path, time, m.power), true);
+      if (m?.power) paint(playback, frame, sample(m.path, time, m.power), m.options?.fill ?? true);
       else playback.drawImage(frame, 0, 0, w, h);
       return playback.canvas;
     }
@@ -368,12 +368,12 @@ export function pipeline(
     stable ??= createRenderer(width, height, opts);
     const pose = sample(m.path, time, m.power);
     try {
-      stable.draw(frame, pose, true, undefined);
+      stable.draw(frame, pose, m.options?.fill ?? true, undefined);
     } catch (error) {
       if (!stable.failed) throw error;
       stable.dispose();
       stable = createRenderer(width, height, { ...opts, cpuOnly: true });
-      stable.draw(frame, pose, true, undefined);
+      stable.draw(frame, pose, m.options?.fill ?? true, undefined);
     }
     return stable.canvas as HTMLCanvasElement;
   }
@@ -616,7 +616,7 @@ export function pipeline(
       undefined,
       !output && (!frame || frame.paused === true),
       upload,
-      pose ? { pose, source: frame } : undefined,
+      pose ? { pose, source: frame, fill:g.stabilization?.options?.fill ?? true } : undefined,
     );
     if (cacheSeek || playbackCache) {
       cache ??= previewFrames(canvas.getContext("webgl2")!);

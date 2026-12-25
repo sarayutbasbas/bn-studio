@@ -54,6 +54,7 @@ async function measure(
   signal: AbortSignal,
   report: (n: number) => void,
   profile: number,
+  options: import("./MotionSettings").MotionOptions,
 ) {
   signal.throwIfAborted();
   const input = new Input({
@@ -126,7 +127,7 @@ async function measure(
         )
           pathFor(
             raw,
-            { ...motionDefaults, profile, power: 100 },
+            { ...motionDefaults, ...options, profile, power: 100 },
             aspect,
             path,
           );
@@ -177,7 +178,7 @@ async function measure(
       if (data.path) resolve(data.path);
       else reject(Error(data.error));
     };
-    worker.postMessage({ file, duration, native, ranges, start, profile });
+    worker.postMessage({ file, duration, native, ranges, start, profile, options });
   });
 }
 
@@ -188,6 +189,7 @@ export async function analyzeMotion(
   signal: AbortSignal,
   report: (n: number) => void,
   profile = motionDefaults.profile,
+  options: import("./MotionSettings").MotionOptions = motionDefaults,
 ) {
   for (const native of [false, true]) {
     try {
@@ -199,6 +201,7 @@ export async function analyzeMotion(
         signal,
         report,
         profile,
+        options,
       );
     } catch (e) {
       signal.throwIfAborted();
@@ -219,6 +222,7 @@ export async function analyzeMotion(
           signal,
           progress,
           profile,
+          options,
         );
       } catch {
         signal.throwIfAborted();
@@ -230,6 +234,7 @@ export async function analyzeMotion(
           signal,
           progress,
           profile,
+          options,
         );
       }
     } catch {

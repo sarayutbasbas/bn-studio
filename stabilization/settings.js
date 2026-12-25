@@ -14,3 +14,15 @@ export const defaults = {
   fill: true,
   readout: 12,
 };
+
+export const advancedDefaults = {
+  move: defaults.move,
+  rotate: defaults.rotate,
+  rolling: defaults.rolling,
+  zoom: defaults.zoom,
+  subjectLock: defaults.subjectLock,
+  radius: defaults.radius,
+  limit: defaults.limit,
+  fill: defaults.fill,
+  readout: defaults.readout,
+};

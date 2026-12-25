@@ -289,7 +289,7 @@ function panTarget(data, i, steps, offset) {
 // A local linear fit retains pan speed even at the first and last frame.
 const settle = 0.145;
 function radiusFor(s) {
-  return [0.65, 0.22, 1.55, s.radius][s.profile];
+  return [0.65, 0.22, 1.55, s.radius, 0.375][s.profile];
 }
 export function motionLookAhead(s) {
   return radiusFor(s) + (s.profile === 2 ? settle : 0);
@@ -314,7 +314,10 @@ function smoothTarget(targets, i, axis) {
 }
 
 export function pathFor(data, s, aspect, path = []) {
-  if(s.profile===4)return smoothPath(data,aspect,path);
+  // Smooth supplies the pan-preserving offsets. Apply the same axis,
+  // anchor, readout and framing controls as the other profiles below.
+  const smooth = s.profile === 4 ? smoothPath(data,aspect,[]) : null;
+  if (smooth) path.length = 0;
   const radius = radiusFor(s);
   const reserve = (s.zoom ?? 200) / 100;
   const maxZoom = Math.max(reserve, [1.6, 2.5, 4][s.limit]);
@@ -454,12 +457,16 @@ export function pathFor(data, s, aspect, path = []) {
       W = 1;
       localX = localY = localR = 0;
     }
-    const angle = s.rotate ? R / W - blend * localR : 0;
+    const angle = s.rotate ? (smooth ? smooth[i][3] : R / W - blend * localR) : 0;
     const pivotX = data[i][6] ?? 0,
       pivotY = data[i][7] ?? 0;
     // Rotate around the tracked subject rather than moving it in an arc.
     let dx = s.move ? X / W - blend * localX + (angle * pivotY) / aspect : 0;
     let dy = s.move ? Y / W - blend * localY - angle * pivotX * aspect : 0;
+    if (smooth) {
+      dx = s.move ? smooth[i][1] : 0;
+      dy = s.move ? smooth[i][2] : 0;
+    }
     if (anchor) {
       dx += (anchor[0].centre - x - dx) * anchor[0].weight;
       dy += (anchor[1].centre - y - dy) * anchor[1].weight;
@@ -487,7 +494,7 @@ export function pathFor(data, s, aspect, path = []) {
     const margin = Math.max(horizontal + extraX, vertical + extraY);
     const k = Math.min(1, (1 - 1 / maxZoom) / Math.max(1e-6, margin));
     const crop = 1 / (1 - margin * k);
-    path.push([t, dx * k, dy * k, angle * k, skew * k, crop, cut, crop, crop, s.profile === 2 ? 35 : 0]);
+    path.push([t, dx * k, dy * k, angle * k, skew * k, crop, cut, crop, crop, smooth ? 125 : s.profile === 2 ? 35 : 0]);
   }
   // In Auto, anticipate peaks and relax slowly afterwards. Work in
   // log zoom for a constant relative speed, never crossing a scene cut.

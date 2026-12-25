@@ -1092,3 +1092,46 @@ dialog.matchPicker[open]{position:fixed;inset:0;margin:auto;width:100%;height:10
   .videoEdit .vePanel :is(.matchRun,.matchSections,.colorActions,.cineLooks) button:not(.monoSwitch) {gap:4px;padding-inline:5px}
   .videoEdit .vePanel .matchRun button:last-child {padding-inline:8px}
 }
+
+.videoEdit .veVideoTools.motionSettings {
+  display: block;
+  min-height: 0;
+  max-height: min(32dvh, 240px);
+  touch-action: pan-y;
+}
+.videoEdit .motionSettings label {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  min-height:44px;
+  font-size:14px;
+  border-bottom:1px solid #ffffff12;
+}
+.videoEdit .motionSettings select {
+  max-width:55%;
+  font:inherit;
+  color:inherit;
+  background:#ffffff10;
+  border:1px solid #ffffff20;
+  border-radius:9px;
+  padding:6px;
+  color-scheme:dark;
+}
+.videoEdit .motionSettings input[role=switch] {
+  appearance:none;
+  width:40px;
+  height:24px;
+  border-radius:14px;
+  background:#55565b;
+  padding:3px;
+}
+.videoEdit .motionSettings input[role=switch]::before {
+  content:"";display:block;width:18px;height:18px;border-radius:50%;background:white;
+}
+.videoEdit .motionSettings input[role=switch]:checked {background:#4574db}
+.videoEdit .motionSettings input[role=switch]:checked::before {transform:translateX(16px)}
+.videoEdit .motionSettings .motionRadius {display:grid;grid-template-columns:1fr;padding:8px 0}
+.videoEdit .motionSettings .motionRadius input {width:100%;touch-action:none}
+.videoEdit .motionSettings button.outline {display:flex;margin:12px auto}
+.videoEdit .motionProfiles:has(button:nth-child(5)) {flex-wrap:wrap}
+.videoEdit .motionProfiles button:nth-child(5) {flex-basis:100%}

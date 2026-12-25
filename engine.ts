@@ -357,7 +357,7 @@ export function renderer(canvas, interactive = false, immediate = false) {
   // framebuffer local to this export, never read it back via another canvas.
   let motionPass: ReturnType<typeof gpuRenderer> | undefined;
   let motionTarget: WebGLFramebuffer | undefined;
-  function correctMotion(source:import("mediabunny").VideoSample,pose:number[]) {
+  function correctMotion(source:import("mediabunny").VideoSample,pose:number[],fill:boolean) {
     gl.activeTexture(gl.TEXTURE0);
     try {
       if(!motionPass){
@@ -372,7 +372,7 @@ export function renderer(canvas, interactive = false, immediate = false) {
         if(gl.checkFramebufferStatus(F)!==gl.FRAMEBUFFER_COMPLETE)throw Error("Motion framebuffer incomplete");
       }
       gl.bindFramebuffer(F,motionTarget);
-      motionPass.draw(source,pose,true);
+      motionPass.draw(source,pose,fill);
     } finally {
       gl.bindFramebuffer(F,null);
       gl.useProgram(program);
@@ -570,7 +570,7 @@ export function renderer(canvas, interactive = false, immediate = false) {
     destination?: {width:number;height:number;fb:WebGLFramebuffer},
     pausedPreview = false,
     upload?: VideoFrame,
-    motionInput?:{pose:number[];source:import("mediabunny").VideoSample},
+    motionInput?:{pose:number[];fill:boolean;source:import("mediabunny").VideoSample},
   ) => {
     // An idle pass has its own final attachment. Never resize or clear the displayed frame.
     const canvas = destination ?? display;
@@ -706,7 +706,7 @@ export function renderer(canvas, interactive = false, immediate = false) {
         }
       }
       bind(0);
-      if(motionInput) correctMotion(motionInput.source,motionInput.pose);
+      if(motionInput) correctMotion(motionInput.source,motionInput.pose,motionInput.fill);
       else if(previewPixels && dragTexture===source){
         gl.texSubImage2D(T,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,source);
       }else{
@@ -717,7 +717,7 @@ export function renderer(canvas, interactive = false, immediate = false) {
       geometry = key;
     } else if (refresh) {
       bind(0);
-      if(motionInput) correctMotion(motionInput.source,motionInput.pose);
+      if(motionInput) correctMotion(motionInput.source,motionInput.pose,motionInput.fill);
       else if (videoPasses) gl.texSubImage2D(T,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,upload ?? img);
       else gl.texImage2D(T, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     }

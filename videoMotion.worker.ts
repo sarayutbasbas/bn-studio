@@ -50,7 +50,7 @@ async function* nativeFrames(track, w, h, start, duration, ranges, reset) {
 
 // StabilizingBN 1.0.82 analysis loop, without the separate timeline cache.
 self.onmessage = async ({
-  data: { file, duration, start, ranges, profile = motionDefaults.profile },
+  data: { file, duration, start, ranges, options, profile = motionDefaults.profile },
 }) => {
   let input;
   try {
@@ -190,7 +190,7 @@ self.onmessage = async ({
     if (rows.length < 2) throw Error("คลิปสั้นเกินไป");
     const path = pathFor(
       rows,
-      { ...motionDefaults, profile, power: 100 },
+      { ...motionDefaults, ...options, profile, power: 100 },
       width / height,
     );
     self.postMessage({ path });

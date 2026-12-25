@@ -1,3 +1,5 @@
+import { MotionSettings } from "./MotionSettings";
+import { advancedDefaults } from "./stabilization/settings.js";
 import {GradeReferences,prepareRefs,defaults as defaultDirection} from "./GradeReferences";
 import {copyVideo,pasteVideo} from "./videoClipboard";
 import {matchDefaults} from "./colorMatch";
@@ -797,7 +799,10 @@ export function VideoEditor({
   const activeProfile = g.stabilization
     ? (g.stabilization.profile ?? 2)
     : preferredProfile;
-  async function analyze(profile = activeProfile) {
+  const [advancedMotion, showMotion] = useState(false);
+  const motionOptions = g.stabilization?.options ?? advancedDefaults;
+  useEffect(() => { if (tab !== 6) showMotion(false); }, [tab]);
+  async function analyze(profile = activeProfile, options = motionOptions) {
     video.current.pause();
     fail("");
     stop();
@@ -812,6 +817,7 @@ export function VideoEditor({
         job.signal,
         report,
         profile,
+        options,
       );
       job.signal.throwIfAborted();
       group.current = false;
@@ -820,7 +826,8 @@ export function VideoEditor({
         stabilization: {
           path,
           profile,
-          power: old.stabilization?.power ?? motionDefaults.power,
+          options,
+          power: old.stabilization?.power || motionDefaults.power,
         },
       }));
     } catch (e) {
@@ -2946,10 +2953,23 @@ export function VideoEditor({
                 </div>
               </>
             )}
-            {tab === 6 && (
+            {tab === 6 && advancedMotion && (
+              <MotionSettings initial={motionOptions} profile={activeProfile}
+                cancel={()=>showMotion(false)}
+                apply={(profile,options)=>{
+                  showMotion(false);
+                  if (g.stabilization?.power && profile===activeProfile &&
+                      Object.keys(advancedDefaults).every(k=>k==="fill" || motionOptions[k]===options[k])) {
+                    set(old=>({...old, stabilization:{...old.stabilization,options}}));
+                  } else void analyze(profile,options);
+                }}/>
+            )}
+            {tab === 6 && !advancedMotion && (
               <>
                 <div className="veTitle title">
                   <b>{tabs[tab]}</b>
+                  <button className="outline" disabled={analysis!==null}
+                    onClick={()=>showMotion(true)}>ขั้นสูง</button>
                   {!!g.stabilization?.power && analysis === null && (
                     <ResetButton
                       name="กันสั่น"
@@ -2983,6 +3003,7 @@ export function VideoEditor({
                         [0, "มาตรฐาน"],
                         [1, "Vibration"],
                         [2, "Cinematic"],
+                        ...(activeProfile===3 ? [[3,"กำหนดเอง"] as const] : []),
                       ] as const
                     ).map(([id, name]) => (
                       <button
